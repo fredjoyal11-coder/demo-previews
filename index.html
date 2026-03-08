@@ -1,7 +1,38 @@
 <!doctype html>
-<html>
-<body style="font-family:Arial,sans-serif;padding:40px">
-<h1>Hello from preview test ✅</h1>
-<p>Bloom & Petals pipeline test is connected.</p>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smash Station — Smashed Fresh. Served Fast.</title>
+  <meta name="description" content="Demo landing page for a smash burger restaurant." />
+  <style>
+    :root{--bg:#0f0f10;--card:#1a1a1d;--text:#f6f6f7;--muted:#b8b8bf;--brand:#ff5a1f;--brand2:#ffb703;--ok:#22c55e}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(circle at top,#1a1a1d 0,#0f0f10 50%);color:var(--text)}
+    .container{max-width:1120px;margin:0 auto;padding:0 20px}.btn{display:inline-block;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+    .btn-primary{background:linear-gradient(90deg,var(--brand),var(--brand2));color:#111}.btn-dark{background:#242428;color:#fff;border:1px solid #303036}
+    header{position:sticky;top:0;background:rgba(15,15,16,.75);backdrop-filter:blur(8px);border-bottom:1px solid #2d2d33}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}.logo{font-weight:900;letter-spacing:.2px}.logo span{color:var(--brand)}
+    .hero{padding:72px 0 44px}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+    h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;margin:0 0 12px}p{color:var(--muted)}
+    .card{background:var(--card);border:1px solid #2b2b32;border-radius:16px;padding:18px}.section{padding:34px 0}
+    .grid{display:grid;gap:14px}.grid-3{grid-template-columns:repeat(3,1fr)}.item{padding:16px;border-radius:14px;background:#17171a;border:1px solid #2a2a30}
+    .price{color:var(--ok);font-weight:800}.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#2b1a14;color:#ff9a75;border:1px solid #5a2f1f;font-size:.8rem}
+    .cta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;background:linear-gradient(120deg,#26170f,#3b2415);border:1px solid #5a2f1f;border-radius:18px;padding:22px}
+    .reviews blockquote{margin:0;padding:12px;border-left:3px solid var(--brand);background:#17171a;border-radius:8px;color:#ddd}
+    .map{height:220px;border:2px dashed #45454d;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#9ea0aa}
+    footer{padding:22px 0;color:#8f919d;border-top:1px solid #2b2b32;margin-top:24px}
+    @media(max-width:920px){.hero-grid,.grid-3{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header><div class="container"><nav><div class="logo">Smash <span>Station</span></div><div><a class="btn btn-dark" href="#menu">Menu</a> <a class="btn btn-primary" href="#order">Order Now</a></div></nav></div></header>
+  <main>
+    <section class="hero"><div class="container hero-grid"><div><span class="badge">Local Favorite • Smash Burger Spot</span><h1>Smashed Fresh.<br/>Served Fast.</h1><p>Golden-edge patties, melted cheese, toasted buns, and insane flavor. Built for quick cravings and late-night runs.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#order">Order with Stripe</a><a class="btn btn-dark" href="#visit">Find Us</a></div></div><div class="card"><h3 style="margin-top:0">Best Seller 🍔</h3><p style="margin-top:0">Double Smash Classic — 2 patties, American cheese, pickles, house sauce.</p><p class="price">$12.90</p></div></div></section>
+    <section id="menu" class="section"><div class="container"><h2>Featured Burgers</h2><div class="grid grid-3"><div class="item"><strong>Single Smash</strong><p>Cheese, onion, sauce</p><span class="price">$9.90</span></div><div class="item"><strong>Double Smash</strong><p>Double patty, double cheese</p><span class="price">$12.90</span></div><div class="item"><strong>Truffle Smash</strong><p>Truffle mayo, crispy onion</p><span class="price">$14.90</span></div></div></div></section>
+    <section id="order" class="section"><div class="container"><div class="cta"><div><h2 style="margin:0">Hungry now?</h2><p style="margin:6px 0 0">Pay securely with Stripe and pick up in 15 minutes.</p></div><a class="btn btn-primary" href="#">Pay with Stripe</a></div></div></section>
+    <section class="section reviews"><div class="container"><h2>What People Say</h2><div class="grid"><blockquote>“Best smash burger in town. Crispy edges are unreal.”</blockquote><blockquote>“Fast service, killer fries, and great value.”</blockquote></div></div></section>
+    <section id="visit" class="section"><div class="container"><h2>Visit Smash Station</h2><p>88 Grill Avenue • +1 (555) 900-1122 • hello@smashstation.demo</p><div class="map">Map Placeholder (embed in production)</div></div></section>
+  </main>
+  <footer><div class="container">© 2026 Smash Station — Demo build.</div></footer>
 </body>
 </html>
