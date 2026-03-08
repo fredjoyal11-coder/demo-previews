@@ -1,7 +1,190 @@
 <!doctype html>
-<html>
-<body style="font-family:Arial,sans-serif;padding:40px">
-<h1>Hello from preview test ✅</h1>
-<p>Bloom & Petals pipeline test is connected.</p>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Institut NovaTech — Certifications IA, Programmation & Réseaux</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:'#eef6ff',100:'#d9ebff',200:'#b8d9ff',300:'#89beff',400:'#539bff',500:'#2d7dff',600:'#1a63f0',700:'#164dd1',800:'#1a42a9',900:'#1a3b85'
+            },
+            neon: '#11e5c5'
+          },
+          boxShadow: {
+            glow: '0 0 0 1px rgba(17,229,197,.25), 0 10px 30px rgba(17,229,197,.18)'
+          },
+          backgroundImage: {
+            hero: "linear-gradient(to right, rgba(8,12,22,.72), rgba(8,12,22,.58)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80')"
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass{backdrop-filter: blur(10px); background: rgba(255,255,255,.08)}
+    .light .glass{background: rgba(255,255,255,.7)}
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+  <header class="fixed w-full z-50 border-b border-slate-200/60 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-xl bg-brand-600 text-white grid place-items-center font-bold">N</div>
+        <div>
+          <p class="font-semibold leading-tight">Institut NovaTech</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="tagline">Certifications IT orientées carrière</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="langBtn" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm hover:bg-slate-100 dark:hover:bg-slate-800">EN</button>
+        <button id="themeBtn" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm hover:bg-slate-100 dark:hover:bg-slate-800">☀️/🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="pt-24 min-h-[86vh] bg-hero bg-cover bg-center text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center rounded-full bg-neon/20 text-neon px-3 py-1 text-xs font-semibold tracking-wide" data-i18n="badge">Nouveau: parcours AI Pro 2026</span>
+        <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight" data-i18n="heroTitle">Formez-vous aux métiers IT d’avenir.</h1>
+        <p class="mt-5 text-lg text-slate-100/90" data-i18n="heroDesc">Obtenez des certifications en Intelligence Artificielle, Programmation et Réseaux. Cours vidéo premium, projets pratiques et accompagnement carrière.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#certifications" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold shadow-glow" data-i18n="ctaPrimary">Découvrir les programmes</a>
+          <a href="#courses" class="px-5 py-3 rounded-xl bg-white/20 hover:bg-white/30 border border-white/25 text-white font-semibold" data-i18n="ctaSecondary">Voir les cours vidéo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="certifications" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between mb-10">
+          <h2 class="text-3xl font-bold" data-i18n="certTitle">Nos certifications</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400" data-i18n="certNote">Programme intensif • Projet final • Certificat</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 bg-white dark:bg-slate-900 shadow-sm">
+            <p class="text-xs uppercase tracking-wider text-brand-600 font-semibold">AI</p>
+            <h3 class="mt-2 text-xl font-bold" data-i18n="aiTitle">Certification Intelligence Artificielle</h3>
+            <p class="mt-3 text-slate-600 dark:text-slate-300" data-i18n="aiDesc">LLM, prompting, automatisation, agents IA, déploiement et cas business.</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 bg-white dark:bg-slate-900 shadow-sm">
+            <p class="text-xs uppercase tracking-wider text-brand-600 font-semibold" data-i18n="progTag">Code</p>
+            <h3 class="mt-2 text-xl font-bold" data-i18n="progTitle">Certification Programmation</h3>
+            <p class="mt-3 text-slate-600 dark:text-slate-300" data-i18n="progDesc">Frontend moderne, backend API, bases de données, architecture et tests.</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 bg-white dark:bg-slate-900 shadow-sm">
+            <p class="text-xs uppercase tracking-wider text-brand-600 font-semibold" data-i18n="netTag">Infra</p>
+            <h3 class="mt-2 text-xl font-bold" data-i18n="netTitle">Certification Réseaux</h3>
+            <p class="mt-3 text-slate-600 dark:text-slate-300" data-i18n="netDesc">TCP/IP, sécurité réseau, cloud networking, monitoring et troubleshooting.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses" class="py-20 bg-slate-100 dark:bg-slate-900/40 border-y border-slate-200 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold mb-8" data-i18n="videoTitle">Cours vidéo à la carte</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+            <div class="h-40 bg-gradient-to-br from-brand-500 to-neon"></div>
+            <div class="p-5">
+              <h3 class="font-semibold" data-i18n="v1Title">Prompt Engineering Masterclass</h3>
+              <p class="text-sm mt-2 text-slate-600 dark:text-slate-300" data-i18n="v1Desc">10h de contenu pratique pour concevoir des workflows IA robustes.</p>
+              <div class="mt-4 flex items-center justify-between"><span class="font-bold">€79</span><button class="px-3 py-2 rounded-lg bg-brand-600 text-white text-sm" data-i18n="buy">Acheter</button></div>
+            </div>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+            <div class="h-40 bg-gradient-to-br from-slate-700 to-slate-500"></div>
+            <div class="p-5">
+              <h3 class="font-semibold" data-i18n="v2Title">Full-Stack Career Sprint</h3>
+              <p class="text-sm mt-2 text-slate-600 dark:text-slate-300" data-i18n="v2Desc">Construisez une app complète en 4 semaines avec mentorat.</p>
+              <div class="mt-4 flex items-center justify-between"><span class="font-bold">€99</span><button class="px-3 py-2 rounded-lg bg-brand-600 text-white text-sm" data-i18n="buy">Acheter</button></div>
+            </div>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+            <div class="h-40 bg-gradient-to-br from-emerald-500 to-cyan-500"></div>
+            <div class="p-5">
+              <h3 class="font-semibold" data-i18n="v3Title">Networking Pro Essentials</h3>
+              <p class="text-sm mt-2 text-slate-600 dark:text-slate-300" data-i18n="v3Desc">Fondamentaux réseau + sécurité opérationnelle orientée production.</p>
+              <div class="mt-4 flex items-center justify-between"><span class="font-bold">€69</span><button class="px-3 py-2 rounded-lg bg-brand-600 text-white text-sm" data-i18n="buy">Acheter</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl p-8 md:p-12 bg-gradient-to-r from-brand-700 to-brand-500 text-white">
+          <h2 class="text-3xl font-bold" data-i18n="finalTitle">Passez de débutant à certifié, puis employable.</h2>
+          <p class="mt-3 text-white/90" data-i18n="finalDesc">Rejoignez la prochaine cohorte et obtenez un parcours personnalisé orienté résultats.</p>
+          <button class="mt-6 px-5 py-3 rounded-xl bg-white text-brand-700 font-semibold" data-i18n="finalCta">Réserver un appel</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const t = {
+      fr: {
+        tagline:'Certifications IT orientées carrière', badge:'Nouveau: parcours AI Pro 2026', heroTitle:'Formez-vous aux métiers IT d’avenir.',
+        heroDesc:'Obtenez des certifications en Intelligence Artificielle, Programmation et Réseaux. Cours vidéo premium, projets pratiques et accompagnement carrière.',
+        ctaPrimary:'Découvrir les programmes', ctaSecondary:'Voir les cours vidéo', certTitle:'Nos certifications', certNote:'Programme intensif • Projet final • Certificat',
+        aiTitle:'Certification Intelligence Artificielle', aiDesc:'LLM, prompting, automatisation, agents IA, déploiement et cas business.',
+        progTag:'Code', progTitle:'Certification Programmation', progDesc:'Frontend moderne, backend API, bases de données, architecture et tests.',
+        netTag:'Infra', netTitle:'Certification Réseaux', netDesc:'TCP/IP, sécurité réseau, cloud networking, monitoring et troubleshooting.',
+        videoTitle:'Cours vidéo à la carte', v1Title:'Prompt Engineering Masterclass', v1Desc:'10h de contenu pratique pour concevoir des workflows IA robustes.',
+        v2Title:'Full-Stack Career Sprint', v2Desc:'Construisez une app complète en 4 semaines avec mentorat.',
+        v3Title:'Networking Pro Essentials', v3Desc:'Fondamentaux réseau + sécurité opérationnelle orientée production.',
+        buy:'Acheter', finalTitle:'Passez de débutant à certifié, puis employable.', finalDesc:'Rejoignez la prochaine cohorte et obtenez un parcours personnalisé orienté résultats.', finalCta:'Réserver un appel'
+      },
+      en: {
+        tagline:'Career-focused IT certifications', badge:'New: AI Pro track 2026', heroTitle:'Train for the future of IT careers.',
+        heroDesc:'Get certified in Artificial Intelligence, Programming, and Networking. Premium video courses, practical projects, and career support.',
+        ctaPrimary:'Explore programs', ctaSecondary:'View video courses', certTitle:'Our certifications', certNote:'Intensive program • Final project • Certificate',
+        aiTitle:'Artificial Intelligence Certification', aiDesc:'LLMs, prompting, automation, AI agents, deployment, and business use cases.',
+        progTag:'Code', progTitle:'Programming Certification', progDesc:'Modern frontend, backend APIs, databases, architecture, and testing.',
+        netTag:'Infra', netTitle:'Networking Certification', netDesc:'TCP/IP, network security, cloud networking, monitoring, and troubleshooting.',
+        videoTitle:'On-demand video courses', v1Title:'Prompt Engineering Masterclass', v1Desc:'10 hours of practical content to build robust AI workflows.',
+        v2Title:'Full-Stack Career Sprint', v2Desc:'Build a complete app in 4 weeks with mentorship.',
+        v3Title:'Networking Pro Essentials', v3Desc:'Core networking + production-oriented operational security.',
+        buy:'Buy', finalTitle:'Go from beginner to certified, then employable.', finalDesc:'Join the next cohort and get a personalized results-driven path.', finalCta:'Book a call'
+      }
+    }
+
+    let lang = 'fr';
+    const root = document.documentElement;
+    const applyLang = () => {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (t[lang][k]) el.textContent = t[lang][k];
+      });
+      document.getElementById('langBtn').textContent = lang === 'fr' ? 'EN' : 'FR';
+      root.lang = lang;
+    };
+
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      root.classList.add('dark');
+      document.body.classList.add('dark');
+    }
+
+    document.getElementById('langBtn').addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; applyLang(); });
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      root.classList.toggle('dark');
+      const mode = root.classList.contains('dark') ? 'dark' : 'light';
+      localStorage.setItem('theme', mode);
+    });
+
+    applyLang();
+  </script>
 </body>
 </html>
