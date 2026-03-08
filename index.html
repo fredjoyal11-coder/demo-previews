@@ -1,7 +1,37 @@
 <!doctype html>
-<html>
-<body style="font-family:Arial,sans-serif;padding:40px">
-<h1>Hello from preview test ✅</h1>
-<p>Bloom & Petals pipeline test is connected.</p>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloom & Petals — Fresh Flowers for Every Moment</title>
+  <meta name="description" content="Bloom & Petals creates elegant bouquets for weddings, birthdays, and sympathy occasions." />
+  <style>
+    :root{--bg:#fffafc;--card:#fff;--text:#1f1b24;--muted:#6d6475;--brand:#d9468d;--brand-dark:#b83274;--accent:#ffe4f1;--shadow:0 10px 25px rgba(0,0,0,.08);--radius:18px}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:linear-gradient(180deg,#fffafc 0%,#fff 100%);line-height:1.5}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}header{position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid #f3e8ef;z-index:10}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}.logo{font-weight:800}.logo span{color:var(--brand)}
+    .btn{display:inline-block;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:600;border:0;cursor:pointer}.btn-primary{background:var(--brand);color:#fff}.btn-primary:hover{background:var(--brand-dark)}.btn-soft{background:var(--accent);color:var(--brand-dark)}
+    .hero{padding:70px 0 40px}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}.hero h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.1;margin:.2em 0}.hero p{color:var(--muted);max-width:56ch}
+    .hero-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;border:1px solid #f6e7ef}
+    .section{padding:38px 0}.section h2{font-size:1.5rem;margin:0 0 12px}.muted{color:var(--muted)}.grid{display:grid;gap:16px}.grid-3{grid-template-columns:repeat(3,1fr)}
+    .card{background:var(--card);border-radius:var(--radius);padding:16px;border:1px solid #f4e8ef;box-shadow:var(--shadow)}
+    .bouquet{height:140px;border-radius:14px;background:linear-gradient(135deg,#ffd8ea,#ffeef7);display:flex;align-items:center;justify-content:center;font-weight:700;color:#8f3363;margin-bottom:10px}
+    .pill{display:inline-block;background:#fff2f8;color:#b83274;border:1px solid #f8d3e8;padding:4px 10px;border-radius:999px;font-size:.82rem;margin-right:6px}
+    .cta{background:linear-gradient(135deg,#d9468d,#b83274);color:#fff;border-radius:22px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .testimonial{font-style:italic}.map{width:100%;height:220px;border-radius:14px;border:2px dashed #efcde0;background:#fff7fb;display:flex;align-items:center;justify-content:center;color:#9b6e86;font-weight:600}
+    footer{padding:30px 0;color:var(--muted);font-size:.95rem}@media (max-width:900px){.hero-grid,.grid-3{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header><div class="container"><nav><div class="logo">Bloom <span>&</span> Petals</div><a class="btn btn-soft" href="#contact">Contact</a></nav></div></header>
+  <main>
+    <section class="hero"><div class="container hero-grid"><div><span class="pill">Fresh Daily</span><span class="pill">Same-Day Local Delivery</span><h1>Flowers that say it beautifully.</h1><p>Handcrafted bouquets for weddings, birthdays, sympathy moments, and everything in between. Designed with care, delivered with love.</p><div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#featured">View Bouquets</a><a class="btn btn-soft" href="#occasions">Shop by Occasion</a></div></div><div class="hero-card"><h3 style="margin:0 0 8px">Today’s Bestseller 🌸</h3><p class="muted" style="margin-top:0">The “Blush Garden” bouquet — soft pink roses, peonies, and eucalyptus.</p><a class="btn btn-primary" href="#stripe-cta" style="margin-top:8px">Pay with Stripe</a></div></div></section>
+    <section class="section" id="featured"><div class="container"><h2>Featured Bouquets</h2><p class="muted">Quick picks for your most meaningful moments.</p><div class="grid grid-3"><article class="card"><div class="bouquet">Blush Garden</div><strong>$49</strong><p class="muted">Roses, peonies, eucalyptus</p></article><article class="card"><div class="bouquet">Sunrise Joy</div><strong>$39</strong><p class="muted">Gerbera, tulips, greenery</p></article><article class="card"><div class="bouquet">Ivory Grace</div><strong>$59</strong><p class="muted">White lilies, roses, fern</p></article></div></div></section>
+    <section class="section" id="occasions"><div class="container"><h2>Shop by Occasion</h2><div class="grid grid-3"><article class="card"><h3>Weddings</h3><p class="muted">Bridal bouquets, centerpieces, ceremony florals.</p></article><article class="card"><h3>Birthdays</h3><p class="muted">Bright and joyful bouquets with custom note cards.</p></article><article class="card"><h3>Sympathy</h3><p class="muted">Elegant, respectful arrangements delivered on time.</p></article></div></div></section>
+    <section class="section" id="stripe-cta"><div class="container"><div class="cta"><div><h2 style="margin:0">Ready to order?</h2><p style="margin:6px 0 0;opacity:.9">Secure checkout powered by Stripe.</p></div><a class="btn btn-soft" href="#" aria-label="Pay with Stripe">Pay with Stripe</a></div></div></section>
+    <section class="section"><div class="container"><h2>What Customers Say</h2><div class="grid grid-3"><article class="card testimonial">“The wedding florals were breathtaking. Exactly what we dreamed of.”</article><article class="card testimonial">“Fast delivery, beautiful bouquet, and amazing customer service!”</article><article class="card testimonial">“They handled a sympathy arrangement with such care and kindness.”</article></div></div></section>
+    <section class="section" id="contact"><div class="container"><h2>Visit or Contact Us</h2><p class="muted">123 Blossom Lane • +1 (555) 123-4567 • hello@bloomandpetals.com</p><div class="map">Map Placeholder (Google Maps / OpenStreetMap embed in production)</div></div></section>
+  </main>
+  <footer><div class="container">© 2026 Bloom & Petals — Crafted with care.</div></footer>
 </body>
 </html>
