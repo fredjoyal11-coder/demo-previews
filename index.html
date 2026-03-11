@@ -1,7 +1,142 @@
 <!doctype html>
-<html>
-<body style="font-family:Arial,sans-serif;padding:40px">
-<h1>Hello from preview test ✅</h1>
-<p>Bloom & Petals pipeline test is connected.</p>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Local AI Agency | Turn missed calls into booked jobs</title>
+  <meta name="description" content="We help local businesses automate lead response, bookings, and follow-ups with practical AI systems that pay for themselves in weeks." />
+  <style>
+    :root {
+      --bg: #071126;
+      --panel: #0f1d39;
+      --ink: #e8f0ff;
+      --muted: #9db2d4;
+      --brand: #4fd1ff;
+      --brand-strong: #24b8ee;
+      --ok: #62e6b8;
+      --ring: #8adfff;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font: 16px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(900px 500px at 85% -5%, #173167 0%, transparent 60%), var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    .wrap { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
+    .topbar { padding: 1rem 0; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-weight: 700; letter-spacing: .2px; }
+    .cta-link { color: var(--brand); text-decoration: none; font-weight: 600; }
+    .hero { padding: 3.2rem 0 2.4rem; display: grid; gap: 1.4rem; grid-template-columns: 1.1fr .9fr; align-items: center; }
+    h1 { font-size: clamp(1.9rem, 3.2vw, 3.3rem); line-height: 1.08; margin: 0; letter-spacing: -.02em; }
+    .sub { color: var(--muted); max-width: 56ch; margin: .4rem 0 1rem; }
+    .row { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+    .btn {
+      border: 0; border-radius: 12px; padding: .9rem 1.1rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .btn-main { background: linear-gradient(180deg, var(--brand), var(--brand-strong)); color: #032132; }
+    .btn-alt { background: #1a2b50; color: var(--ink); border: 1px solid #2b4272; }
+    .btn:hover { transform: translateY(-2px); }
+    .proof { color: var(--muted); font-size: .95rem; }
+    .card {
+      background: linear-gradient(180deg, rgba(27,49,92,.75), rgba(14,29,57,.9));
+      border: 1px solid #264377; border-radius: 18px; padding: 1rem;
+      box-shadow: 0 16px 40px rgba(0,0,0,.28);
+      animation: float 7s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    .kpi { display: grid; grid-template-columns: repeat(3,1fr); gap: .7rem; margin-top: .8rem; }
+    .kpi div { background: #0d1a34; border: 1px solid #213a67; border-radius: 12px; padding: .65rem; }
+    .kpi strong { font-size: 1.15rem; display: block; color: #fff; }
+    section { padding: 1.2rem 0 2.3rem; }
+    h2 { margin: 0 0 .9rem; font-size: clamp(1.4rem,2.2vw,2rem); }
+    .grid { display: grid; gap: .85rem; grid-template-columns: repeat(3,1fr); }
+    .panel { background: var(--panel); border: 1px solid #223d6b; border-radius: 14px; padding: .95rem; }
+    .panel h3 { margin: .1rem 0 .35rem; font-size: 1.05rem; }
+    .panel p { margin: 0; color: var(--muted); }
+    .contact {
+      display: grid; gap: 1rem; grid-template-columns: 1fr auto;
+      align-items: center; background: #0d1a34; border: 1px solid #264377;
+      border-radius: 18px; padding: 1.2rem;
+    }
+    .tiny { font-size: .88rem; color: var(--muted); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+    @media (max-width: 940px) {
+      .hero, .grid, .contact { grid-template-columns: 1fr; }
+      .kpi { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    }
+    @media (max-width: 640px) {
+      .kpi { grid-template-columns: 1fr; }
+      .topbar { align-items: flex-start; gap: .75rem; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card, .btn { animation: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar" aria-label="Primary">
+    <div class="brand">Northstar Local AI</div>
+    <a class="cta-link" href="#book">Book free audit</a>
+  </header>
+
+  <main>
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div>
+        <p class="proof">Trusted by contractors, clinics, and home services teams</p>
+        <h1 id="hero-title">Turn missed calls and slow replies into booked jobs—automatically.</h1>
+        <p class="sub">We build practical AI systems for local businesses: instant lead response, smart scheduling, and no-show follow-up flows that run 24/7.</p>
+        <div class="row">
+          <a class="btn btn-main" href="#book">Get your 15-min ROI audit</a>
+          <a class="btn btn-alt" href="#how">See how it works</a>
+        </div>
+      </div>
+      <aside class="card" aria-label="Result highlights">
+        <h2 style="margin-top:.15rem">Recent client outcomes</h2>
+        <p class="sub" style="margin:0">Average results in first 45 days after launch.</p>
+        <div class="kpi">
+          <div><strong>+38%</strong><span class="tiny">More booked calls</span></div>
+          <div><strong>&lt;60s</strong><span class="tiny">Lead response time</span></div>
+          <div><strong>11 hrs</strong><span class="tiny">Saved weekly/admin</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="how" class="wrap" aria-labelledby="how-title">
+      <h2 id="how-title">What we implement for local teams</h2>
+      <div class="grid">
+        <article class="panel">
+          <h3>AI Lead Receptionist</h3>
+          <p>Captures calls, texts, and form leads, then replies instantly so opportunities never go cold.</p>
+        </article>
+        <article class="panel">
+          <h3>Auto Booking & Reminders</h3>
+          <p>Books consultations and sends reminder sequences that reduce no-shows and cancellations.</p>
+        </article>
+        <article class="panel">
+          <h3>Review & Follow-up Engine</h3>
+          <p>Automatically requests reviews and reactivates old leads with timely, personalized outreach.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="book" aria-labelledby="book-title">
+      <div class="contact">
+        <div>
+          <h2 id="book-title">Get a free AI opportunity audit</h2>
+          <p class="sub" style="margin:.3rem 0 .4rem">We’ll map your current funnel, estimate ROI, and give you a 30-day rollout plan.</p>
+          <p class="tiny">No pressure, no generic pitch. Just actionable next steps.</p>
+        </div>
+        <a class="btn btn-main" href="mailto:hello@northstarlocal.ai?subject=Free%20AI%20Audit">Claim my audit</a>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
