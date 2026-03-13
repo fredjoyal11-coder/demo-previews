@@ -1,7 +1,593 @@
 <!doctype html>
-<html>
-<body style="font-family:Arial,sans-serif;padding:40px">
-<h1>Hello from preview test ✅</h1>
-<p>Bloom & Petals pipeline test is connected.</p>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Institut Nova IA — École privée dédiée aux métiers de l'intelligence artificielle." />
+  <title>Institut Nova IA — École Privée d’Intelligence Artificielle</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-soft: #0f172a;
+      --card: rgba(255, 255, 255, 0.06);
+      --text: #e6edf8;
+      --muted: #9fb0cc;
+      --primary: #6ee7ff;
+      --accent: #9b8cff;
+      --line: rgba(255,255,255,0.14);
+      --ok: #49d29a;
+      --danger: #ff6b8a;
+      --shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background:
+        radial-gradient(circle at 80% -10%, rgba(110,231,255,0.2), transparent 40%),
+        radial-gradient(circle at 10% 10%, rgba(155,140,255,0.16), transparent 30%),
+        var(--bg);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    .section { padding: 4rem 0; }
+    .section h2 {
+      margin: 0 0 0.8rem;
+      font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+      line-height: 1.2;
+    }
+    .section .lead {
+      margin: 0 0 2rem;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7,11,20,0.8);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 0;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-badge {
+      width: 1.8rem;
+      height: 1.8rem;
+      border-radius: 0.45rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 4px 16px rgba(110,231,255,.35);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--muted);
+      padding: 0.4rem 0.55rem;
+      border-radius: 0.45rem;
+      transition: color .2s ease, background .2s ease;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover,
+    nav a:focus-visible,
+    nav a.active {
+      color: var(--text);
+      background: rgba(255,255,255,0.08);
+      outline: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .45rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: .76rem 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      min-height: 44px;
+    }
+
+    .btn:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      color: #08101f;
+      background: linear-gradient(135deg, var(--primary), #8cf7d7);
+      box-shadow: 0 8px 24px rgba(110, 231, 255, 0.35);
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    /* Hero */
+    .hero {
+      padding: 4.8rem 0 3.6rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .kicker {
+      display: inline-block;
+      color: #d7e3fb;
+      background: rgba(155,140,255,.18);
+      border: 1px solid rgba(155,140,255,.35);
+      border-radius: 999px;
+      padding: .28rem .75rem;
+      font-size: .84rem;
+      margin-bottom: .9rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.8rem;
+      font-size: clamp(2rem, 6vw, 3.8rem);
+      line-height: 1.06;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      margin: 0 0 1.4rem;
+      color: var(--muted);
+      max-width: 55ch;
+    }
+
+    .hero-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+
+    .hero-panel {
+      padding: 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .65rem;
+      margin-top: .8rem;
+    }
+
+    .stat {
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+      padding: .7rem;
+    }
+
+    .stat strong { display: block; font-size: 1.1rem; }
+    .stat span { color: var(--muted); font-size: .85rem; }
+
+    /* Generic cards */
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      padding: 1.1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 { margin-top: 0; margin-bottom: .45rem; }
+    .muted { color: var(--muted); }
+
+    .persona {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .persona::after {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      right: -40px;
+      top: -40px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(110,231,255,.28), transparent 70%);
+      pointer-events: none;
+    }
+
+    .checklist { padding-left: 1.1rem; margin: .6rem 0 0; }
+    .checklist li { margin: .3rem 0; }
+
+    .split {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .contact-wrap {
+      display: grid;
+      gap: 1rem;
+    }
+
+    form {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .field { margin-bottom: .95rem; }
+    label {
+      display: block;
+      margin-bottom: .35rem;
+      font-weight: 600;
+      font-size: .94rem;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      padding: .72rem .78rem;
+      font: inherit;
+    }
+
+    textarea { min-height: 120px; resize: vertical; }
+
+    .error {
+      color: var(--danger);
+      font-size: .86rem;
+      min-height: 1.2em;
+      margin-top: .25rem;
+    }
+
+    .success {
+      color: var(--ok);
+      font-weight: 600;
+      margin-top: .55rem;
+      min-height: 1.2em;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.3rem 0 2rem;
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    @media (min-width: 760px) {
+      .hero-grid { grid-template-columns: 1.15fr .85fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .split { grid-template-columns: 1fr 1fr; }
+      .contact-wrap { grid-template-columns: .9fr 1.1fr; }
+    }
+
+    @media (max-width: 860px) {
+      nav ul { gap: .35rem; }
+      nav a { font-size: .88rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#accueil" class="brand" aria-label="Institut Nova IA - Aller à l'accueil">
+        <span class="brand-badge" aria-hidden="true"></span>
+        <span>Institut Nova IA</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#programmes">Programmes</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#carrieres">Carrières</a></li>
+          <li><a href="#campus">Campus</a></li>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="accueil">
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div>
+          <span class="kicker">École privée • Formation IA orientée terrain</span>
+          <h1>Donnez une dimension humaine à la technologie de demain.</h1>
+          <p>
+            À l’Institut Nova IA, nous formons les talents qui conçoivent, déploient et pilotent des solutions d’intelligence artificielle responsables.
+            Parcours professionnalisants, accompagnement carrière et pédagogie projet.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#admissions">Candidater maintenant</a>
+            <a class="btn btn-secondary" href="#contact">Recevoir la brochure</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="Indicateurs clés de l'école">
+          <h2 style="margin-top:0;font-size:1.2rem;">Pourquoi Nova IA ?</h2>
+          <p class="muted">Un cadre premium, des mentors experts et des cas réels fournis par nos entreprises partenaires.</p>
+          <div class="stats">
+            <div class="stat"><strong>92%</strong><span>Insertion à 6 mois</span></div>
+            <div class="stat"><strong>35+</strong><span>Partenaires tech</span></div>
+            <div class="stat"><strong>4.8/5</strong><span>Satisfaction étudiants</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="programmes" class="section">
+      <div class="container">
+        <h2>Programmes adaptés à votre profil</h2>
+        <p class="lead">Trois parcours conçus pour répondre à des ambitions différentes, avec un socle commun : excellence technique, sens critique et impact métier.</p>
+        <div class="grid grid-3">
+          <article class="card persona">
+            <h3>Étudiant·e post-bac</h3>
+            <p class="muted">Bachelor IA & Produit numérique (3 ans)</p>
+            <ul class="checklist">
+              <li>Fondamentaux data, code et UX</li>
+              <li>Projets concrets dès la 1re année</li>
+              <li>Stage encadré et portfolio carrière</li>
+            </ul>
+          </article>
+          <article class="card persona">
+            <h3>Professionnel·le en reconversion</h3>
+            <p class="muted">Bootcamp IA appliquée (9 mois)</p>
+            <ul class="checklist">
+              <li>Format intensif compatible emploi</li>
+              <li>Mentorat individuel hebdomadaire</li>
+              <li>Capstone en équipe avec entreprise</li>
+            </ul>
+          </article>
+          <article class="card persona">
+            <h3>Manager / décideur</h3>
+            <p class="muted">Executive Certificate IA & Stratégie (16 semaines)</p>
+            <ul class="checklist">
+              <li>ROI, gouvernance et compliance</li>
+              <li>Cas d’usage sectoriels actionnables</li>
+              <li>Plan de transformation pilotable</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="admissions" class="section">
+      <div class="container split">
+        <article class="card">
+          <h2>Admissions</h2>
+          <p class="muted">Sélection sur dossier, entretien motivation et mini-challenge créatif (accessible, même sans profil ingénieur).</p>
+          <ul class="checklist">
+            <li>Rentrée principale : septembre • rentrée décalée : février</li>
+            <li>Réponse sous 10 jours ouvrés</li>
+            <li>Accompagnement personnalisé pour l’orientation</li>
+          </ul>
+          <a href="#contact" class="btn btn-secondary" style="margin-top:.8rem;">Planifier un entretien</a>
+        </article>
+        <article class="card">
+          <h2>Financement</h2>
+          <p class="muted">Des solutions flexibles pour sécuriser votre projet d’études.</p>
+          <ul class="checklist">
+            <li>Bourses au mérite et bourses sociales</li>
+            <li>Paiement en 12 mensualités sans frais</li>
+            <li>Alternance possible dès la 2e année (selon parcours)</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary" style="margin-top:.8rem;">Simuler votre budget</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="carrieres" class="section">
+      <div class="container">
+        <h2>Carrières & Entreprises</h2>
+        <p class="lead">Nous connectons les étudiants aux besoins réels du marché : projets sponsorisés, coaching employabilité, et réseau d’entreprises en forte croissance.</p>
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>Métiers visés</h3>
+            <p class="muted">AI Product Manager, Data Analyst IA, Prompt Engineer, Consultant IA, Responsable Innovation.</p>
+          </div>
+          <div class="card">
+            <h3>Entreprises partenaires</h3>
+            <p class="muted">Scale-ups, groupes CAC40 et PME innovantes dans la santé, la finance, le retail et l’industrie.</p>
+          </div>
+          <div class="card">
+            <h3>Career Center</h3>
+            <p class="muted">Ateliers CV/portfolio, simulations d’entretiens, job dating trimestriel et coaching salarial.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="campus" class="section">
+      <div class="container">
+        <article class="card">
+          <h2>Campus</h2>
+          <p class="muted">Un campus urbain pensé pour la concentration et la collaboration : labs IA, studios de prototypage, learning lounge et espaces bien-être.</p>
+          <ul class="checklist">
+            <li>Salles immersives équipées IA générative</li>
+            <li>Bibliothèque numérique et veille sectorielle</li>
+            <li>Vie étudiante active : clubs, hackathons, conférences</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="apropos" class="section">
+      <div class="container">
+        <article class="card">
+          <h2>À propos de Nova IA</h2>
+          <p class="muted">Établissement privé indépendant, Nova IA réunit experts académiques, praticiens de terrain et partenaires industriels pour former des profils opérationnels, curieux et responsables.</p>
+          <p class="muted">Notre mission : rendre l’IA utile, éthique et créatrice d’opportunités pour tous les secteurs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container contact-wrap">
+        <article class="card">
+          <h2>Parlons de votre projet</h2>
+          <p class="muted">Demandez la brochure, un rendez-vous d’orientation ou les dates de la prochaine journée portes ouvertes.</p>
+          <p><strong>Email :</strong> admissions@nova-ia-demo.fr<br />
+            <strong>Téléphone :</strong> +33 1 80 00 00 00</p>
+          <p class="muted">Réponse sous 24h ouvrées.</p>
+        </article>
+
+        <form id="contactForm" novalidate aria-describedby="formStatus">
+          <div class="field">
+            <label for="nom">Nom complet</label>
+            <input id="nom" name="nom" type="text" autocomplete="name" required />
+            <div class="error" id="error-nom" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+            <div class="error" id="error-email" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="profil">Votre profil</label>
+            <select id="profil" name="profil" required>
+              <option value="">Sélectionnez un profil</option>
+              <option>Post-bac</option>
+              <option>Reconversion</option>
+              <option>Manager / Executive</option>
+            </select>
+            <div class="error" id="error-profil" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="message">Votre message</label>
+            <textarea id="message" name="message" required minlength="12"></textarea>
+            <div class="error" id="error-message" aria-live="polite"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Envoyer ma demande</button>
+          <p id="formStatus" class="success" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Institut Nova IA — Démo conceptuelle d’école privée IA. Tous droits réservés.
+    </div>
+  </footer>
+
+  <script>
+    // Active link on scroll (simple)
+    const navLinks = [...document.querySelectorAll('nav a')];
+    const sections = navLinks
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    function setActiveLink() {
+      let current = sections[0];
+      for (const section of sections) {
+        const top = section.getBoundingClientRect().top;
+        if (top <= 120) current = section;
+      }
+      navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${current.id}`));
+    }
+    window.addEventListener('scroll', setActiveLink, { passive: true });
+    setActiveLink();
+
+    // Contact form validation
+    const form = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+
+    const validators = {
+      nom: v => v.trim().length >= 2 ? '' : 'Veuillez indiquer votre nom (au moins 2 caractères).',
+      email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Veuillez saisir une adresse email valide.',
+      profil: v => v ? '' : 'Merci de sélectionner votre profil.',
+      message: v => v.trim().length >= 12 ? '' : 'Votre message doit contenir au moins 12 caractères.'
+    };
+
+    function showError(field, message) {
+      const box = document.getElementById(`error-${field}`);
+      if (box) box.textContent = message;
+      const input = document.getElementById(field);
+      if (input) input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formStatus.textContent = '';
+
+      const data = new FormData(form);
+      let firstInvalid = null;
+      let valid = true;
+
+      for (const [field, validate] of Object.entries(validators)) {
+        const value = String(data.get(field) || '');
+        const error = validate(value);
+        showError(field, error);
+        if (error && !firstInvalid) firstInvalid = document.getElementById(field);
+        if (error) valid = false;
+      }
+
+      if (!valid) {
+        firstInvalid?.focus();
+        return;
+      }
+
+      formStatus.textContent = 'Merci ! Votre demande a bien été envoyée. Notre équipe vous contacte rapidement.';
+      form.reset();
+    });
+  </script>
 </body>
 </html>
