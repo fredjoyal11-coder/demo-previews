@@ -1,7 +1,647 @@
-<!doctype html>
-<html>
-<body style="font-family:Arial,sans-serif;padding:40px">
-<h1>Hello from preview test ✅</h1>
-<p>Bloom & Petals pipeline test is connected.</p>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Institut IA Privé — Formations d’excellence</title>
+  <meta name="description" content="Institut IA Privé : programmes professionnalisants en intelligence artificielle, admissions flexibles, financement et carrière." />
+  <meta name="theme-color" content="#0b1020" />
+  <style>
+    :root {
+      --bg: #070b16;
+      --bg-soft: #0d1326;
+      --card: rgba(255, 255, 255, 0.06);
+      --text: #eaf0ff;
+      --muted: #b9c4e3;
+      --brand: #6ee7ff;
+      --brand-2: #8b7bff;
+      --ok: #2fd17b;
+      --danger: #ff6b85;
+      --ring: rgba(110, 231, 255, 0.4);
+      --radius: 16px;
+      --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 90% -20%, rgba(110, 231, 255, 0.12), transparent 60%),
+        radial-gradient(900px 500px at -10% 10%, rgba(139, 123, 255, 0.12), transparent 60%),
+        var(--bg);
+    }
+
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus {
+      position: fixed;
+      z-index: 9999;
+      left: 1rem;
+      top: 1rem;
+      width: auto;
+      height: auto;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      background: #fff;
+      color: #000;
+    }
+
+    .container { width: min(var(--max), 92%); margin-inline: auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(7, 11, 22, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 72px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      box-shadow: 0 0 0 6px rgba(110, 231, 255, 0.16);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      padding: 0.35rem 0.5rem;
+      border-radius: 8px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      outline: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.1rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      color: #03121a;
+      background: linear-gradient(135deg, var(--brand), #c4f3ff);
+      box-shadow: 0 8px 24px rgba(110, 231, 255, 0.3);
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    .btn-secondary {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(4, 8, 18, 0.42), rgba(4, 8, 18, 0.8) 55%, rgba(4, 8, 18, 0.95)),
+        radial-gradient(600px 300px at 20% 10%, rgba(110, 231, 255, 0.18), transparent 70%);
+    }
+
+    .hero-content {
+      width: min(900px, 92%);
+      margin-inline: auto;
+      padding: 5.5rem 0 3.5rem;
+      text-align: left;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      color: #d9f7ff;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(110, 231, 255, 0.16);
+      border: 1px solid rgba(110, 231, 255, 0.4);
+    }
+
+    h1 {
+      margin: 0.9rem 0 1rem;
+      line-height: 1.14;
+      font-size: clamp(1.9rem, 5.8vw, 4rem);
+      max-width: 14ch;
+    }
+
+    .lead {
+      color: #dbe6ff;
+      max-width: 58ch;
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+    }
+
+    .hero-cta {
+      margin-top: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .hero-points {
+      margin: 1.2rem 0 0;
+      padding-left: 1.1rem;
+      color: #d9e3ff;
+    }
+
+    section { padding: 4rem 0; }
+    .section-title {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      margin: 0 0 0.4rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin: 0 0 1.6rem;
+      max-width: 68ch;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .cards-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .cards-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 { margin-top: 0; margin-bottom: 0.45rem; }
+    .card p { margin-top: 0; color: #d6dff7; }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: #dff9ff;
+      background: rgba(47, 209, 123, 0.15);
+      border: 1px solid rgba(47, 209, 123, 0.45);
+      border-radius: 999px;
+      padding: 0.18rem 0.52rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .stats {
+      display: grid;
+      gap: 0.8rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 1rem;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 0.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat b { font-size: 1.2rem; display: block; }
+
+    .campus {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .campus-visual {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      min-height: 260px;
+      background:
+        linear-gradient(135deg, rgba(110, 231, 255, 0.15), rgba(139, 123, 255, 0.18)),
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.14), transparent 40%),
+        #111935;
+      display: grid;
+      place-items: center;
+      color: #e8eeff;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .contact-wrap {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+
+    form {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    label { font-weight: 600; }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.75rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font: inherit;
+    }
+
+    input::placeholder, textarea::placeholder { color: #c4cee8; }
+
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 1px;
+      border-color: rgba(110, 231, 255, 0.7);
+    }
+
+    .field-error {
+      color: #ffd2dc;
+      font-size: 0.88rem;
+      min-height: 1.2em;
+    }
+
+    .success-msg {
+      color: #d2ffe7;
+      background: rgba(47, 209, 123, 0.16);
+      border: 1px solid rgba(47, 209, 123, 0.5);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      display: none;
+    }
+
+    footer {
+      padding: 2rem 0 3rem;
+      color: #c2cee9;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      background: rgba(7, 11, 22, 0.65);
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 0.8rem;
+      align-items: start;
+      grid-template-columns: 1fr;
+    }
+
+    .attribution {
+      font-size: 0.86rem;
+      color: #aab8da;
+      margin-top: 0.8rem;
+    }
+
+    @media (min-width: 740px) {
+      .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .campus { grid-template-columns: 1.2fr 1fr; }
+      .contact-wrap { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 2fr 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#contenu" class="skip-link">Aller au contenu principal</a>
+
+  <header aria-label="En-tête principal">
+    <div class="container nav">
+      <a href="#hero" class="brand" aria-label="Accueil Institut IA Privé">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Institut IA Privé</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#programmes">Programmes</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#carrieres">Carrières</a></li>
+          <li><a href="#campus">Campus</a></li>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#contact" class="btn btn-secondary">Nous contacter</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section id="hero" class="hero" aria-label="Section héro">
+      <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="https://cdn.coverr.co/videos/coverr-focused-student-studying-outdoors/1080p.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-content">
+        <span class="eyebrow">Admissions ouvertes • Rentrée 2026</span>
+        <h1>Le campus IA qui allie excellence technologique et impact humain.</h1>
+        <p class="lead">Formez-vous aux métiers de l’IA avec une pédagogie projet, un mentorat d’experts et une insertion carrière accélérée. En 12 à 24 mois, passez de candidat à talent recherché.</p>
+        <div class="hero-cta">
+          <a href="#admissions" class="btn btn-primary">Candidater maintenant</a>
+          <a href="#programmes" class="btn btn-secondary">Explorer les programmes</a>
+        </div>
+        <ul class="hero-points">
+          <li>Bootcamp intensif, Bachelor & MSc IA appliquée</li>
+          <li>Projets réels avec entreprises partenaires</li>
+          <li>Formats hybride et présentiel, compatible activité pro</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="programmes">
+      <div class="container">
+        <h2 class="section-title">Programmes</h2>
+        <p class="section-sub">Un parcours pour chaque ambition, de l’initiation aux rôles stratégiques IA. Tous les cursus incluent soft skills, éthique et déploiement en entreprise.</p>
+        <div class="grid cards-3">
+          <article class="card">
+            <span class="pill">6 mois</span>
+            <h3>Bootcamp IA Productive</h3>
+            <p>Maîtrisez prompting avancé, automatisation no-code/low-code, data storytelling et déploiement rapide de solutions IA.</p>
+          </article>
+          <article class="card">
+            <span class="pill">12 mois</span>
+            <h3>Bachelor IA & Data</h3>
+            <p>Fondamentaux ML, Python, MLOps, gouvernance de la donnée et conduite de projet dans un cadre professionnalisant.</p>
+          </article>
+          <article class="card">
+            <span class="pill">24 mois</span>
+            <h3>MSc AI Leadership</h3>
+            <p>Pilotage stratégique de produits IA, management d’équipes, sécurité, conformité et création de valeur business.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="admissions" aria-labelledby="admissions-title">
+      <div class="container">
+        <h2 id="admissions-title" class="section-title">Admissions & Financement</h2>
+        <p class="section-sub">Un processus clair, rapide et humain : candidature en 10 minutes, entretien de motivation, réponse sous 72h.</p>
+        <div class="grid cards-2">
+          <article class="card">
+            <h3>Processus d’admission</h3>
+            <p>1) Dossier en ligne · 2) Entretien visio · 3) Test de positionnement · 4) Validation pédagogique.</p>
+            <a href="#contact" class="btn btn-primary">Réserver un échange</a>
+          </article>
+          <article class="card">
+            <h3>Solutions de financement</h3>
+            <p>Mensualités flexibles, bourses d’excellence, financement entreprise et accompagnement administratif personnalisé.</p>
+            <div class="stats" aria-label="Indicateurs de financement">
+              <div class="stat"><b>84%</b><span>des étudiants financés partiellement ou totalement</span></div>
+              <div class="stat"><b>0€</b><span>de frais de dossier</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="carrieres" aria-labelledby="carrieres-title">
+      <div class="container">
+        <h2 id="carrieres-title" class="section-title">Carrières & Entreprises</h2>
+        <p class="section-sub">Notre Career Center connecte les étudiants à un réseau d’entreprises innovantes. Coaching CV, simulations d’entretien et mentorat jusqu’à l’embauche.</p>
+        <div class="grid cards-3">
+          <article class="card">
+            <h3>Accompagnement carrière</h3>
+            <p>Coaching individuel, portfolio projet, personal branding LinkedIn et stratégie de candidature ciblée.</p>
+          </article>
+          <article class="card">
+            <h3>Partenaires recruteurs</h3>
+            <p>Startups, scale-ups et grands groupes tech à la recherche de profils IA opérationnels dès la sortie.</p>
+          </article>
+          <article class="card">
+            <h3>Résultats</h3>
+            <p><strong>91%</strong> de placement à 6 mois sur des postes Data/IA, Product IA, Ops IA et conseil en transformation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="campus" aria-labelledby="campus-title">
+      <div class="container campus">
+        <article>
+          <h2 id="campus-title" class="section-title">Campus</h2>
+          <p class="section-sub">Un environnement premium conçu pour apprendre, collaborer et créer : labs IA, studios de prototypage, zones calmes et espaces team building.</p>
+          <div class="card">
+            <h3>Expérience hybride</h3>
+            <p>Présentiel immersif + sessions live à distance + replay intelligent des cours. Vous progressez à votre rythme, sans compromis sur l’exigence.</p>
+          </div>
+        </article>
+        <aside class="campus-visual" aria-label="Ambiance du campus">
+          <div>
+            <strong>Campus Paris • Lyon • Remote+</strong>
+            <p>Ouvert 7j/7 pour projets, mentorat et entraînement technique.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="apropos" aria-labelledby="apropos-title">
+      <div class="container">
+        <h2 id="apropos-title" class="section-title">À propos</h2>
+        <p class="section-sub">L’Institut IA Privé forme la prochaine génération de talents responsables. Notre mission : rendre l’IA utile, éthique et concrète pour les organisations et la société.</p>
+        <div class="card">
+          <p>Notre corps professoral réunit experts académiques, CTO, lead data scientists et entrepreneurs. Chaque module allie théorie, cas réels et livrables métier.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container contact-wrap">
+        <article>
+          <h2 id="contact-title" class="section-title">Contact</h2>
+          <p class="section-sub">Parlez à un conseiller pédagogique pour valider votre projet, comparer les parcours et obtenir un plan d’admission personnalisé.</p>
+          <div class="card">
+            <p><strong>Email :</strong> admissions@institut-ia-prive.fr<br>
+            <strong>Téléphone :</strong> +33 1 89 00 24 60<br>
+            <strong>Horaires :</strong> Lun–Ven, 9h–19h</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 style="margin-top:0">Demander une brochure</h3>
+          <form id="contactForm" novalidate>
+            <div>
+              <label for="nom">Nom complet</label>
+              <input id="nom" name="nom" type="text" autocomplete="name" placeholder="Votre nom" required />
+              <div class="field-error" id="error-nom" aria-live="polite"></div>
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.com" required />
+              <div class="field-error" id="error-email" aria-live="polite"></div>
+            </div>
+            <div>
+              <label for="programme">Programme visé</label>
+              <select id="programme" name="programme" required>
+                <option value="">Sélectionnez un programme</option>
+                <option value="bootcamp">Bootcamp IA Productive</option>
+                <option value="bachelor">Bachelor IA & Data</option>
+                <option value="msc">MSc AI Leadership</option>
+              </select>
+              <div class="field-error" id="error-programme" aria-live="polite"></div>
+            </div>
+            <div>
+              <label for="message">Votre projet</label>
+              <textarea id="message" name="message" rows="4" placeholder="Décrivez votre objectif en quelques lignes" required></textarea>
+              <div class="field-error" id="error-message" aria-live="polite"></div>
+            </div>
+            <button class="btn btn-primary" type="submit">Recevoir la brochure</button>
+            <p id="formSuccess" class="success-msg" role="status" aria-live="polite">Merci ! Votre demande a bien été envoyée. Un conseiller vous contacte sous 24h.</p>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>Institut IA Privé</strong>
+        <p style="margin:0.4rem 0 0">Former les talents IA qui font avancer les entreprises et la société.</p>
+      </div>
+      <div>
+        <a href="#hero" class="btn btn-secondary" aria-label="Retour en haut">Retour en haut ↑</a>
+      </div>
+    </div>
+    <div class="container attribution">
+      Vidéo héro fournie par Coverr (royalty-free) :
+      <a href="https://coverr.co/videos/focused-student-studying-outdoors-kpdjzjnshq" target="_blank" rel="noopener noreferrer">Focused student studying outdoors</a>.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById('contactForm');
+      const success = document.getElementById('formSuccess');
+      const fields = [
+        { id: 'nom', validate: v => v.trim().length >= 2, msg: 'Veuillez saisir votre nom (2 caractères minimum).' },
+        { id: 'email', validate: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), msg: 'Veuillez saisir une adresse email valide.' },
+        { id: 'programme', validate: v => v.trim() !== '', msg: 'Veuillez sélectionner un programme.' },
+        { id: 'message', validate: v => v.trim().length >= 12, msg: 'Merci de préciser votre projet (12 caractères minimum).' }
+      ];
+
+      function setError(id, message) {
+        const input = document.getElementById(id);
+        const error = document.getElementById('error-' + id);
+        error.textContent = message || '';
+        input.setAttribute('aria-invalid', message ? 'true' : 'false');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        success.style.display = 'none';
+
+        let firstInvalid = null;
+        let valid = true;
+
+        fields.forEach(({ id, validate, msg }) => {
+          const input = document.getElementById(id);
+          const ok = validate(input.value);
+          if (!ok) {
+            valid = false;
+            setError(id, msg);
+            if (!firstInvalid) firstInvalid = input;
+          } else {
+            setError(id, '');
+          }
+        });
+
+        if (!valid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        form.reset();
+        fields.forEach(({ id }) => setError(id, ''));
+        success.style.display = 'block';
+      });
+    })();
+  </script>
 </body>
 </html>
