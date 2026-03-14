@@ -1,7 +1,758 @@
-<!doctype html>
-<html>
-<body style="font-family:Arial,sans-serif;padding:40px">
-<h1>Hello from preview test ✅</h1>
-<p>Bloom & Petals pipeline test is connected.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Heatwave Hero Smash Burgers — fire-kissed smash stacks, loaded flavor, and late-night heat." />
+  <title>Heatwave Hero | Smash Burger Drop</title>
+  <style>
+    :root {
+      --bg: #0f0a0a;
+      --bg-soft: #1a1111;
+      --surface: #211616;
+      --surface-2: #2a1c1c;
+      --text: #fff5f5;
+      --muted: #f5c7c7;
+      --brand: #e01a1a;
+      --brand-2: #ff3b2f;
+      --brand-3: #ff8a3d;
+      --ok: #ffd166;
+      --line: rgba(255, 255, 255, 0.12);
+      --radius: 18px;
+      --shadow: 0 12px 40px rgba(224, 26, 26, 0.22);
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 20% 0%, #2a0b0b 0%, var(--bg) 40%), var(--bg);
+      scroll-behavior: smooth;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--max), 92%);
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(8px);
+      background: rgba(12, 8, 8, 0.75);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 0;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(130deg, var(--brand), var(--brand-2));
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.08), 0 8px 20px rgba(224, 26, 26, 0.4);
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: .95rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: .8rem 1.2rem;
+      font-weight: 700;
+      letter-spacing: .2px;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      min-height: 44px;
+    }
+
+    .btn:focus-visible,
+    .link-chip:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -120px;
+      z-index: 100;
+      padding: .7rem 1rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.25);
+      background: #140d0d;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0,0,0,.35);
+      transition: top .2s ease;
+    }
+
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      top: 0.9rem;
+      outline: 3px solid #fff;
+      outline-offset: 2px;
+    }
+
+    .nav-links a {
+      border-radius: 10px;
+      padding: .25rem .45rem;
+      transition: color .2s ease, background-color .2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffe8e8;
+      background: rgba(255,255,255,.07);
+    }
+
+    .nav-links a:focus,
+    .nav-links a:focus-visible {
+      color: #fff;
+      background: rgba(255,255,255,.12);
+      outline: 3px solid #fff;
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(120deg, var(--brand), var(--brand-2) 55%, var(--brand-3));
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); filter: saturate(1.05); }
+    .btn-secondary {
+      color: var(--text);
+      background: transparent;
+      border: 1px solid var(--line);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: clip;
+      padding: clamp(3.5rem, 6vw, 6rem) 0 2.2rem;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: -30% -20% auto -20%;
+      height: 600px;
+      background:
+        radial-gradient(45% 35% at 25% 35%, rgba(255, 72, 57, 0.28) 0%, rgba(255, 72, 57, 0) 70%),
+        radial-gradient(40% 35% at 70% 30%, rgba(255, 146, 72, 0.18) 0%, rgba(255, 146, 72, 0) 75%),
+        linear-gradient(130deg, #380f0f 0%, #1f1111 35%, #431010 75%, #2a0d0d 100%);
+      background-size: 170% 170%;
+      filter: saturate(1.2);
+      animation: gradientDrift 16s ease-in-out infinite;
+      z-index: -2;
+    }
+
+    .heat-lines {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(105deg, transparent 0 24px, rgba(255,255,255,0.06) 24px 25px, transparent 25px 52px);
+      opacity: .12;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.25));
+      animation: heatSweep 12s linear infinite;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .9fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: .82rem;
+      padding: .4rem .65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.2);
+      background: rgba(255,255,255,.06);
+      margin-bottom: .95rem;
+    }
+
+    h1 {
+      margin: 0;
+      line-height: .98;
+      font-size: clamp(2.1rem, 8vw, 4.8rem);
+      font-weight: 900;
+      letter-spacing: -.02em;
+      text-wrap: balance;
+      text-shadow: 0 0 24px rgba(255, 59, 47, 0.35);
+      animation: glowPulse 3.2s ease-in-out infinite;
+    }
+
+    .hero p {
+      max-width: 60ch;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      margin: 1rem 0 1.25rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(150deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: 0 15px 50px rgba(0,0,0,.35);
+    }
+
+    .hero-card img {
+      width: 100%;
+      aspect-ratio: 1.2/1;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      display: block;
+    }
+
+    .hero-stat {
+      display: flex;
+      justify-content: space-between;
+      gap: .8rem;
+      margin-top: .8rem;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 2.6rem 0;
+    }
+
+    .section-title {
+      margin: 0 0 1rem;
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      line-height: 1.1;
+    }
+
+    .section-copy {
+      color: var(--muted);
+      margin: 0 0 1.3rem;
+      max-width: 70ch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .9rem;
+    }
+
+    .card {
+      background: linear-gradient(150deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+
+    .card h3 { margin: .35rem 0 .4rem; }
+    .card p { margin: 0; color: var(--muted); }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .9rem;
+    }
+
+    .menu-item {
+      padding: 1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: linear-gradient(160deg, #261616, #170f0f);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-item::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -45% -20%;
+      height: 160px;
+      background: radial-gradient(55% 55% at 50% 0%, rgba(255, 63, 42, 0.35), rgba(255, 63, 42, 0));
+      pointer-events: none;
+    }
+
+    .price {
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
+    .chip {
+      font-size: .75rem;
+      padding: .27rem .55rem;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px;
+      color: #ffe2e2;
+      background: rgba(255,255,255,.05);
+    }
+
+    .meter-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .9rem;
+      align-items: start;
+    }
+
+    .meter {
+      background: linear-gradient(180deg, #241414, #191010);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+
+    .meter-row { margin-bottom: .75rem; }
+    .meter-row:last-child { margin-bottom: 0; }
+
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: .9rem;
+      margin-bottom: .35rem;
+    }
+
+    .bar {
+      height: 12px;
+      border-radius: 999px;
+      background: #3a2424;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.1);
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ffb347, #ff6138, #e01a1a);
+      width: 0;
+      transition: width 1.1s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .quotes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .8rem;
+    }
+
+    blockquote {
+      margin: 0;
+      padding: 1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #1c1313;
+      color: #ffeaea;
+      font-size: .95rem;
+    }
+
+    blockquote footer {
+      margin-top: .65rem;
+      color: #ffb0b0;
+      font-size: .83rem;
+    }
+
+    .location {
+      display: grid;
+      grid-template-columns: 1fr .9fr;
+      gap: .9rem;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: linear-gradient(150deg, #261717, #180f0f);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+
+    .hours {
+      list-style: none;
+      padding: 0;
+      margin: .25rem 0 0;
+      display: grid;
+      gap: .4rem;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .hours li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed rgba(255,255,255,.12);
+      padding-bottom: .25rem;
+    }
+
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      margin-top: .8rem;
+      padding: .65rem .9rem;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      color: #ffe6e6;
+      font-weight: 700;
+    }
+
+    .sticky-mobile {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(14, 9, 9, 0.95);
+      border-top: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(8px);
+      padding: .6rem .8rem calc(.6rem + env(safe-area-inset-bottom));
+      display: none;
+      gap: .6rem;
+    }
+
+    .sticky-mobile .btn { flex: 1; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      color: #e6a6a6;
+      padding: 1.4rem 0 6rem;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .meter-wrap,
+      .location { grid-template-columns: 1fr; }
+      .grid-3,
+      .menu-grid,
+      .quotes { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .grid-3,
+      .menu-grid,
+      .quotes { grid-template-columns: 1fr; }
+      .sticky-mobile { display: flex; }
+      body { padding-bottom: 84px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+
+    @keyframes gradientDrift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { text-shadow: 0 0 18px rgba(255, 62, 42, .25); }
+      50% { text-shadow: 0 0 34px rgba(255, 92, 52, .55); }
+    }
+
+    @keyframes heatSweep {
+      from { transform: translateX(-6%); }
+      to { transform: translateX(6%); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar" aria-label="Top navigation">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Heatwave Hero home">
+        <span class="badge" aria-hidden="true">🔥</span>
+        <span>Heatwave Hero</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#why">Why Different</a>
+        <a href="#lineup">Lineup</a>
+        <a href="#heat">Heat Meter</a>
+        <a href="#social-proof">Social Proof</a>
+        <a href="#faq">FAQ</a>
+        <a href="#find">Find Us</a>
+      </nav>
+      <a class="btn btn-primary" href="#order">Order Now</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="heat-lines" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">🔥 New Drop · Late Night Till 2AM</span>
+          <h1 id="hero-title">SMASHED HOT.<br/>STACKED BOLD.<br/>ZERO BORING BITES.</h1>
+          <p>
+            We press every patty hard for that crackly edge, melt the cheese till it drips,
+            then finish with fire-built sauces that slap from first bite to final fry.
+          </p>
+          <div class="cta-row" id="order">
+            <a class="btn btn-primary" href="#find" aria-label="Order pickup now">⚡ Order Pickup</a>
+            <a class="btn btn-secondary" href="#lineup" aria-label="See signature burgers">See the Smash Lineup</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Featured burger">
+          <img alt="Double smash burger with melted cheddar, pickles and chili sauce" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80" />
+          <div class="hero-stat">
+            <span>⭐ 4.9 Avg Rating</span>
+            <span>⏱️ 12 min avg prep</span>
+            <span>🌶️ Heat levels 1–5</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="why" aria-labelledby="why-title">
+      <div class="container">
+        <h2 id="why-title" class="section-title">Why It Hits Different</h2>
+        <p class="section-copy">No frozen shortcuts. No weak seasoning. Just high-heat smash technique, layered textures, and sauce chemistry built for maximum crave.</p>
+        <div class="grid-3">
+          <article class="card">
+            <p aria-hidden="true">🔥</p>
+            <h3>Edge-to-Edge Crust</h3>
+            <p>Pressed on a ripping-hot griddle for the crispy lace that burger lovers chase.</p>
+          </article>
+          <article class="card">
+            <p aria-hidden="true">🧀</p>
+            <h3>Cheese Melt Science</h3>
+            <p>Stacked and steamed at the perfect second so every bite gets full pull.</p>
+          </article>
+          <article class="card">
+            <p aria-hidden="true">🌶️</p>
+            <h3>Fire-Smart Sauce</h3>
+            <p>Heat-balanced recipes with smoke, acid, and sweet to keep flavor in charge.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="lineup" aria-labelledby="lineup-title">
+      <div class="container">
+        <h2 id="lineup-title" class="section-title">Signature Smash Lineup</h2>
+        <p class="section-copy">Built loud. Built juicy. Built to destroy weak cravings.</p>
+        <div class="menu-grid">
+          <article class="menu-item">
+            <h3>The Ladder Truck Double</h3>
+            <p>2 smashed patties, charred onion jam, American cheddar, house pickles.</p>
+            <div class="chips"><span class="chip">Heat 2/5</span><span class="chip">Top Seller</span></div>
+            <p class="price">$11.90</p>
+          </article>
+          <article class="menu-item">
+            <h3>5-Alarm Pepper Melt</h3>
+            <p>Double patty, pepper jack, jalapeño relish, chipotle blaze mayo.</p>
+            <div class="chips"><span class="chip">Heat 5/5</span><span class="chip">Spicy Icon</span></div>
+            <p class="price">$12.90</p>
+          </article>
+          <article class="menu-item">
+            <h3>Station 7 BBQ Crunch</h3>
+            <p>Beef smash, smoked bacon, crispy onions, sticky ember BBQ drizzle.</p>
+            <div class="chips"><span class="chip">Heat 3/5</span><span class="chip">Sweet + Smoke</span></div>
+            <p class="price">$12.40</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="heat" aria-labelledby="heat-title">
+      <div class="container">
+        <h2 id="heat-title" class="section-title">Heat Meter / Flavor Scale</h2>
+        <p class="section-copy">Pick your lane. From smooth smoke to full siren-level heat.</p>
+        <div class="meter-wrap">
+          <div class="meter" aria-label="Heat meter by item">
+            <div class="meter-row">
+              <div class="meter-head"><span>Classic Hero Sauce</span><strong>1/5</strong></div>
+              <div class="bar"><div class="fill" data-fill="20"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-head"><span>Station 7 BBQ</span><strong>3/5</strong></div>
+              <div class="bar"><div class="fill" data-fill="60"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-head"><span>Chipotle Blaze</span><strong>4/5</strong></div>
+              <div class="bar"><div class="fill" data-fill="80"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-head"><span>5-Alarm Relish</span><strong>5/5</strong></div>
+              <div class="bar"><div class="fill" data-fill="100"></div></div>
+            </div>
+          </div>
+          <article class="card">
+            <h3>Flavor Profile</h3>
+            <p>Every burger balances fat, salt, smoke, acid, and heat. We dial in spice so your taste buds stay hyped — not wrecked.</p>
+            <ul>
+              <li>🔥 Heat without losing beef flavor</li>
+              <li>🥒 Bright pickles for clean finish</li>
+              <li>🍯 Touch of sweet for full-mouth balance</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="social-proof" aria-labelledby="social-title">
+      <div class="container">
+        <h2 id="social-title" class="section-title">Social Proof</h2>
+        <p class="section-copy">Real people. Real cravings. Real wipe-your-hands-on-napkins energy.</p>
+        <div class="quotes">
+          <blockquote>
+            “Crispy edge game is unreal. Best smash burger in the city right now.”
+            <footer>— Maya R., local foodie</footer>
+          </blockquote>
+          <blockquote>
+            “5-Alarm is SPICY but still super flavorful. I ordered it twice this week.”
+            <footer>— Andre T., chili fan</footer>
+          </blockquote>
+          <blockquote>
+            “Fast service, huge taste, crazy good fries. Late-night lifesaver.”
+            <footer>— Chloe P., night shift nurse</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <h2 id="faq-title" class="section-title">Quick Fire FAQ</h2>
+        <p class="section-copy">Straight answers before you pull up hungry.</p>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Can I order mild?</h3>
+            <p>Absolutely. Ask for Hero Sauce and we’ll keep heat low while flavor stays loud.</p>
+          </article>
+          <article class="card">
+            <h3>Gluten-free bun?</h3>
+            <p>Yes — available daily while stock lasts. Mention it on the call or at pickup.</p>
+          </article>
+          <article class="card">
+            <h3>Late-night pickup?</h3>
+            <p>Friday and Saturday we fire till 2AM. Last orders go in 15 minutes before close.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="find" aria-labelledby="find-title">
+      <div class="container location">
+        <article class="panel">
+          <h2 id="find-title" class="section-title">Location + Hours + CTA</h2>
+          <p class="section-copy">Pull up hungry. We’re grilling daily in the heart of downtown.</p>
+          <p><strong>📍 Heatwave Hero Smash Bar</strong><br/>128 Station Ave, Downtown</p>
+          <a class="btn btn-primary" href="tel:+15550194733" aria-label="Call Heatwave Hero now">📞 Call to Order</a>
+          <a class="link-chip" href="https://maps.google.com" target="_blank" rel="noopener">Open in Maps</a>
+        </article>
+        <aside class="panel" aria-label="Business hours">
+          <h3>Hours</h3>
+          <ul class="hours">
+            <li><span>Mon - Thu</span><strong>11:00 – 22:00</strong></li>
+            <li><span>Fri</span><strong>11:00 – 01:00</strong></li>
+            <li><span>Sat</span><strong>12:00 – 02:00</strong></li>
+            <li><span>Sun</span><strong>12:00 – 21:00</strong></li>
+          </ul>
+          <p style="color:var(--ok); margin-top:.9rem;"><strong>Now firing:</strong> Pickup in ~12 minutes</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-mobile" aria-label="Quick mobile actions">
+    <a class="btn btn-primary" href="#order">Order Now</a>
+    <a class="btn btn-secondary" href="tel:+15550194733">Call</a>
+  </div>
+
+  <footer>
+    <div class="container">© 2026 Heatwave Hero — Built hot. Served faster.</div>
+  </footer>
+
+  <script>
+    (function () {
+      const fills = document.querySelectorAll('.fill');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function animateMeters() {
+        fills.forEach((el) => {
+          const value = el.getAttribute('data-fill') || 0;
+          el.style.width = prefersReduced ? value + '%' : '0%';
+          requestAnimationFrame(() => {
+            setTimeout(() => { el.style.width = value + '%'; }, 120);
+          });
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const meter = document.querySelector('.meter');
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateMeters();
+              io.disconnect();
+            }
+          });
+        }, { threshold: 0.3 });
+        if (meter) io.observe(meter);
+      } else {
+        animateMeters();
+      }
+    })();
+  </script>
 </body>
 </html>
