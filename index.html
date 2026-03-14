@@ -1,7 +1,427 @@
 <!doctype html>
-<html>
-<body style="font-family:Arial,sans-serif;padding:40px">
-<h1>Hello from preview test ✅</h1>
-<p>Bloom & Petals pipeline test is connected.</p>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn Proto — MVP Scaffold</title>
+  <style>
+    :root {
+      --bg-1: #0a1022;
+      --bg-2: #0f1a38;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.18);
+      --text: #eaf2ff;
+      --muted: #a9b8d4;
+      --accent: #66a3ff;
+      --accent-2: #6ff3d6;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      --speed-multiplier: 1;
+      --mood-hue: 0deg;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      min-height: 100%;
+      background: radial-gradient(circle at 20% 10%, #1a2f66 0%, transparent 35%),
+                  radial-gradient(circle at 80% 80%, #1e4f6f 0%, transparent 32%),
+                  linear-gradient(150deg, var(--bg-1), var(--bg-2));
+      filter: hue-rotate(var(--mood-hue));
+    }
+
+    .shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+      grid-template-rows: auto 1fr;
+      min-height: 100vh;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03));
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      animation: fadeSlide 0.8s ease both;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+      letter-spacing: 0.2px;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 900px;
+      line-height: 1.6;
+      color: var(--muted);
+      font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 18px;
+      min-height: 0;
+    }
+
+    .graph-wrap {
+      position: relative;
+      border-radius: 20px;
+      border: 1px solid var(--card-border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      min-height: 430px;
+      animation: fadeSlide 0.9s ease both;
+    }
+
+    .graph-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+      opacity: 0.3;
+      transform: perspective(700px) rotateX(44deg) translateY(-8%);
+      transform-origin: center center;
+      pointer-events: none;
+    }
+
+    svg.links {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .nodes {
+      position: absolute;
+      inset: 0;
+    }
+
+    .node {
+      position: absolute;
+      width: 124px;
+      min-height: 50px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: linear-gradient(160deg, rgba(102,163,255,0.28), rgba(111,243,214,0.13));
+      color: #fff;
+      text-align: left;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+      transition: transform .2s ease, box-shadow .25s ease, border-color .25s ease;
+      animation: float calc(5.5s * var(--speed-multiplier)) ease-in-out infinite;
+    }
+
+    .node:hover,
+    .node:focus-visible {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 34px rgba(0,0,0,0.35);
+      border-color: rgba(255,255,255,0.9);
+      outline: none;
+    }
+
+    .node.active {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 2px rgba(111,243,214,.32), 0 18px 38px rgba(0,0,0,.45);
+      transform: scale(1.03);
+    }
+
+    .side {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+      min-height: 0;
+      animation: fadeSlide 1s ease both;
+    }
+
+    .panel,
+    .controls {
+      border-radius: 20px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .panel h2, .controls h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      letter-spacing: .2px;
+    }
+
+    .detail-title {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .detail-meta {
+      margin: 8px 0 10px;
+      color: var(--accent-2);
+      font-size: .85rem;
+      letter-spacing: .3px;
+      text-transform: uppercase;
+    }
+
+    .detail-body {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: .94rem;
+    }
+
+    .control {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .control:last-child { margin-bottom: 0; }
+
+    label {
+      font-size: .86rem;
+      color: var(--muted);
+    }
+
+    input[type="range"], select {
+      width: 100%;
+      accent-color: var(--accent);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    .values {
+      display: flex;
+      justify-content: space-between;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .graph-wrap { min-height: 380px; }
+    }
+
+    @media (max-width: 620px) {
+      .shell { padding: 14px; }
+      .hero, .panel, .controls, .graph-wrap { border-radius: 16px; }
+      .node { width: 108px; font-size: 0.8rem; min-height: 46px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell" aria-label="Learn Proto MVP">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Learn Proto · Adaptive Knowledge Graph</h1>
+      <p>
+        A fast, clone-style MVP scaffold inspired by clawcrib architecture: rich hero framing, animated concept graph,
+        real-time detail panel, and style knobs for preference tuning.
+      </p>
+    </section>
+
+    <section class="layout" aria-label="Interactive learning workspace">
+      <article class="graph-wrap" aria-label="Concept graph" role="region">
+        <div class="graph-bg" aria-hidden="true"></div>
+        <svg class="links" id="linksSvg" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="nodes" id="nodesLayer"></div>
+      </article>
+
+      <aside class="side" aria-label="Node details and style controls">
+        <section class="panel" aria-live="polite">
+          <h2>Node Detail</h2>
+          <h3 class="detail-title" id="detailTitle">Foundations</h3>
+          <p class="detail-meta" id="detailType">Core Layer</p>
+          <p class="detail-body" id="detailBody">
+            Start here: baseline concepts that anchor the graph. Select any node to inspect a concise summary and relation context.
+          </p>
+        </section>
+
+        <section class="controls" aria-label="Style knobs">
+          <h3>Style Knobs</h3>
+
+          <div class="control">
+            <label for="speed">Motion Speed</label>
+            <input id="speed" type="range" min="0.6" max="1.8" step="0.1" value="1" />
+            <div class="values"><span>Calm</span><span id="speedVal">1.0x</span><span>Dynamic</span></div>
+          </div>
+
+          <div class="control">
+            <label for="density">Graph Density</label>
+            <input id="density" type="range" min="5" max="10" step="1" value="8" />
+            <div class="values"><span>Focused</span><span id="densityVal">8 nodes</span><span>Dense</span></div>
+          </div>
+
+          <div class="control">
+            <label for="mood">Color Mood</label>
+            <select id="mood">
+              <option value="0">Ocean (Default)</option>
+              <option value="-35">Aurora</option>
+              <option value="40">Sunset</option>
+              <option value="90">Neon</option>
+              <option value="160">Violet</option>
+            </select>
+          </div>
+
+          <p class="hint">Keyboard: Tab to a node, Enter/Space to focus details.</p>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const allNodes = [
+      { id: 'n1', title: 'Foundations', type: 'Core Layer', body: 'Baseline principles that ground all advanced concepts.', x: 11, y: 17 },
+      { id: 'n2', title: 'Patterns', type: 'Structure', body: 'Repeatable approaches for solving recurring learning challenges.', x: 38, y: 27 },
+      { id: 'n3', title: 'Feedback', type: 'Loop', body: 'Signals used to adapt pace, depth, and sequence over time.', x: 63, y: 15 },
+      { id: 'n4', title: 'Practice', type: 'Execution', body: 'Applied drills that convert theory into reliable skill.', x: 77, y: 34 },
+      { id: 'n5', title: 'Memory', type: 'Retention', body: 'Spacing and retrieval mechanics for long-term recall.', x: 50, y: 50 },
+      { id: 'n6', title: 'Transfer', type: 'Application', body: 'Move understanding across domains and real scenarios.', x: 24, y: 59 },
+      { id: 'n7', title: 'Mastery', type: 'Outcome', body: 'Compounded fluency through iterative tuning and reflection.', x: 74, y: 65 },
+      { id: 'n8', title: 'Motivation', type: 'Behavior', body: 'Internal and external drivers that sustain progress.', x: 8, y: 45 },
+      { id: 'n9', title: 'Context', type: 'Environment', body: 'Learning conditions that shape comprehension quality.', x: 34, y: 76 },
+      { id: 'n10', title: 'Assessment', type: 'Validation', body: 'Measured checkpoints to track confidence and gaps.', x: 58, y: 79 }
+    ];
+
+    const links = [
+      ['n1','n2'], ['n2','n3'], ['n3','n4'], ['n2','n5'], ['n5','n6'],
+      ['n5','n7'], ['n8','n1'], ['n8','n6'], ['n9','n6'], ['n9','n10'], ['n10','n7'], ['n4','n7']
+    ];
+
+    const nodesLayer = document.getElementById('nodesLayer');
+    const svg = document.getElementById('linksSvg');
+    const detailTitle = document.getElementById('detailTitle');
+    const detailType = document.getElementById('detailType');
+    const detailBody = document.getElementById('detailBody');
+    const speed = document.getElementById('speed');
+    const density = document.getElementById('density');
+    const mood = document.getElementById('mood');
+    const speedVal = document.getElementById('speedVal');
+    const densityVal = document.getElementById('densityVal');
+
+    let visibleNodes = 8;
+    let selectedId = 'n1';
+
+    function updateDetail(node) {
+      detailTitle.textContent = node.title;
+      detailType.textContent = node.type;
+      detailBody.textContent = node.body;
+    }
+
+    function renderNodes() {
+      nodesLayer.innerHTML = '';
+      const subset = allNodes.slice(0, visibleNodes);
+
+      subset.forEach((node, idx) => {
+        const el = document.createElement('button');
+        el.className = 'node' + (node.id === selectedId ? ' active' : '');
+        el.type = 'button';
+        el.style.left = node.x + '%';
+        el.style.top = node.y + '%';
+        el.style.animationDelay = (idx * 0.23) + 's';
+        el.setAttribute('data-id', node.id);
+        el.setAttribute('aria-label', `${node.title} node`);
+        el.textContent = node.title;
+
+        const activate = () => {
+          selectedId = node.id;
+          updateDetail(node);
+          document.querySelectorAll('.node').forEach(n => n.classList.remove('active'));
+          el.classList.add('active');
+        };
+
+        el.addEventListener('click', activate);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activate();
+          }
+        });
+
+        nodesLayer.appendChild(el);
+      });
+
+      const selectedNode = subset.find(n => n.id === selectedId) || subset[0];
+      if (selectedNode) {
+        selectedId = selectedNode.id;
+        updateDetail(selectedNode);
+      }
+
+      drawLinks(subset);
+    }
+
+    function drawLinks(subset) {
+      const map = Object.fromEntries(subset.map(n => [n.id, n]));
+      const lines = links
+        .filter(([a,b]) => map[a] && map[b])
+        .map(([a,b], i) => {
+          const n1 = map[a], n2 = map[b];
+          const x1 = n1.x + 6.2;
+          const y1 = n1.y + 3.8;
+          const x2 = n2.x + 6.2;
+          const y2 = n2.y + 3.8;
+          return `<line x1="${x1}%" y1="${y1}%" x2="${x2}%" y2="${y2}%" stroke="rgba(160,210,255,0.55)" stroke-width="1.5" stroke-dasharray="5 5" style="animation: pulse ${(2 + (i % 3)) * 1.2}s ease-in-out infinite"/>`;
+        })
+        .join('');
+
+      svg.innerHTML = `<style>@keyframes pulse {0%,100%{opacity:.35}50%{opacity:.95}}</style>${lines}`;
+    }
+
+    speed.addEventListener('input', () => {
+      const v = parseFloat(speed.value).toFixed(1);
+      speedVal.textContent = `${v}x`;
+      const mapped = (2 / parseFloat(speed.value)).toFixed(2);
+      document.documentElement.style.setProperty('--speed-multiplier', mapped);
+    });
+
+    density.addEventListener('input', () => {
+      visibleNodes = parseInt(density.value, 10);
+      densityVal.textContent = `${visibleNodes} nodes`;
+      renderNodes();
+    });
+
+    mood.addEventListener('change', () => {
+      document.documentElement.style.setProperty('--mood-hue', mood.value + 'deg');
+    });
+
+    renderNodes();
+  </script>
 </body>
 </html>
