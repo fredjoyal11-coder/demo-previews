@@ -1,7 +1,526 @@
 <!doctype html>
-<html>
-<body style="font-family:Arial,sans-serif;padding:40px">
-<h1>Hello from preview test ✅</h1>
-<p>Bloom & Petals pipeline test is connected.</p>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn Proto — V2 Neon Cosmos</title>
+  <style>
+    :root {
+      --bg0: #090713;
+      --bg1: #100b24;
+      --bg2: #1b0f3b;
+      --ink: #eef3ff;
+      --muted: #b5b8d8;
+      --glass: rgba(255,255,255,0.08);
+      --line: rgba(127, 201, 255, 0.35);
+      --a1: #7f8bff;
+      --a2: #00e5c3;
+      --a3: #ff3d9a;
+      --mood-hue: 0deg;
+      --motion: 1;
+      --depth: 1;
+      --glow: 1;
+      --px: 0;
+      --py: 0;
+      --scrollTilt: 0;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--ink);
+      overflow-x: hidden;
+      background: radial-gradient(circle at 15% 15%, #2b1a61 0%, transparent 35%),
+                  radial-gradient(circle at 80% 20%, #47206f 0%, transparent 32%),
+                  radial-gradient(circle at 30% 90%, #183861 0%, transparent 42%),
+                  linear-gradient(150deg, var(--bg0), var(--bg1) 42%, var(--bg2));
+      filter: hue-rotate(var(--mood-hue));
+    }
+
+    .cosmos,
+    .orbs,
+    .stripes,
+    .noise {
+      position: fixed;
+      inset: -12vh -8vw;
+      pointer-events: none;
+      z-index: -2;
+      transform-style: preserve-3d;
+    }
+
+    .cosmos {
+      background:
+        radial-gradient(900px 500px at 10% 15%, rgba(121,150,255,0.25), transparent 60%),
+        radial-gradient(900px 500px at 78% 65%, rgba(0,229,195,0.16), transparent 62%),
+        radial-gradient(1000px 600px at 60% 10%, rgba(255,60,154,0.14), transparent 60%);
+      transform: perspective(calc(1200px * var(--depth))) rotateX(calc((10deg + var(--scrollTilt) * 1deg))) rotateY(calc(var(--px) * -2deg));
+      transition: transform 150ms linear;
+    }
+
+    .orbs::before,
+    .orbs::after {
+      content: "";
+      position: absolute;
+      width: min(58vw, 820px);
+      height: min(58vw, 820px);
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 0 calc(46px * var(--glow)) rgba(127,139,255,0.32), inset 0 0 40px rgba(127,139,255,0.16);
+      animation: orbSpin calc(42s / var(--motion)) linear infinite;
+    }
+    .orbs::before { left: -8vw; top: 10vh; transform: translate3d(calc(var(--px) * -20px), calc(var(--py) * -12px), -140px) rotateY(24deg); }
+    .orbs::after  { right: -10vw; bottom: -8vh; transform: translate3d(calc(var(--px) * 24px), calc(var(--py) * 16px), -200px) rotateX(68deg); animation-duration: calc(56s / var(--motion)); }
+
+    .stripes {
+      background-image:
+        repeating-linear-gradient(125deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 34px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 62px);
+      opacity: 0.22;
+      transform: perspective(1200px) rotateX(69deg) translateY(-18vh) translateX(calc(var(--px) * 18px));
+    }
+
+    .noise {
+      opacity: 0.08;
+      mix-blend-mode: soft-light;
+      background-image: radial-gradient(circle at 10% 30%, #fff 0 0.6px, transparent 0.8px);
+      background-size: 4px 4px;
+    }
+
+    .shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px;
+      min-height: 100vh;
+      display: grid;
+      gap: 16px;
+      grid-template-rows: auto 1fr;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 22px;
+      padding: 18px 20px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.04));
+      box-shadow: 0 24px 90px rgba(6,8,20,0.6);
+      backdrop-filter: blur(14px);
+      transform: translate3d(calc(var(--px) * 8px), calc(var(--py) * 6px), 0);
+    }
+
+    .hero h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2.8rem); letter-spacing: 0.4px; }
+    .hero p { margin: 0; color: var(--muted); max-width: 930px; line-height: 1.55; }
+    .hero .glyphs {
+      position: absolute; right: 12px; top: 12px;
+      font-size: clamp(1rem, 2vw, 1.6rem);
+      display: flex; gap: 10px; opacity: 0.9;
+    }
+    .glyphs span { animation: bob calc((2.2s + var(--motion)) / var(--motion)) ease-in-out infinite; }
+    .glyphs span:nth-child(2){ animation-delay: .2s; }
+    .glyphs span:nth-child(3){ animation-delay: .5s; }
+    .glyphs span:nth-child(4){ animation-delay: .8s; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) 360px;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .graph-wrap {
+      position: relative;
+      min-height: 470px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.22);
+      overflow: hidden;
+      background: linear-gradient(170deg, rgba(255,255,255,0.11), rgba(255,255,255,0.02));
+      box-shadow: 0 28px 120px rgba(7,10,30,0.65);
+      backdrop-filter: blur(12px);
+      transform-style: preserve-3d;
+      transform: perspective(calc(1200px * var(--depth))) rotateX(calc(7deg + var(--scrollTilt) * 0.35deg)) rotateY(calc(var(--px) * -2deg));
+    }
+
+    .deco-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 22%, rgba(127,139,255,.28), transparent 32%),
+        radial-gradient(circle at 80% 70%, rgba(255,61,154,.2), transparent 33%),
+        radial-gradient(circle at 66% 26%, rgba(0,229,195,.22), transparent 30%);
+      animation: pulseBg calc(7s / var(--motion)) ease-in-out infinite;
+    }
+
+    .graph-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.36;
+      transform: translateZ(-20px) translateX(calc(var(--px) * 7px)) translateY(calc(var(--py) * 8px));
+    }
+
+    svg.links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+    .nodes { position: absolute; inset: 0; }
+
+    .node {
+      position: absolute;
+      width: 138px;
+      min-height: 58px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: linear-gradient(145deg, rgba(127,139,255,0.30), rgba(0,229,195,0.16));
+      box-shadow: 0 14px 36px rgba(0,0,0,0.4), inset 0 0 calc(16px * var(--glow)) rgba(255,255,255,0.12);
+      color: white;
+      text-align: left;
+      padding: 8px 10px;
+      font-weight: 700;
+      font-size: .84rem;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      animation: floatNode calc((5.6s + var(--jitter,0s)) / var(--motion)) ease-in-out infinite;
+    }
+
+    .node .icon { font-size: 1rem; margin-right: 6px; filter: drop-shadow(0 0 6px rgba(255,255,255,.45)); }
+    .node .sub { display: block; margin-top: 4px; font-size: .72rem; font-weight: 500; color: #d7dcff; opacity: .92; }
+    .node:hover, .node:focus-visible {
+      transform: translateY(-4px) scale(1.03);
+      border-color: white;
+      box-shadow: 0 20px 52px rgba(0,0,0,0.52), 0 0 calc(24px * var(--glow)) rgba(127,139,255,.45);
+      outline: none;
+    }
+    .node.active {
+      border-color: #6dffe0;
+      background: linear-gradient(150deg, rgba(127,139,255,.42), rgba(255,61,154,.25));
+      box-shadow: 0 0 0 2px rgba(109,255,224,.25), 0 24px 56px rgba(0,0,0,.55), 0 0 calc(26px * var(--glow)) rgba(109,255,224,.45);
+    }
+
+    .side { display: grid; gap: 14px; align-content: start; }
+
+    .panel, .controls {
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 18px;
+      padding: 15px;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 70px rgba(5,8,24,0.55);
+    }
+
+    .panel h2, .controls h3 { margin: 0 0 10px; }
+    .detail-title { margin: 0; font-size: 1.18rem; }
+    .detail-meta { margin: 8px 0; color: #86ffe6; text-transform: uppercase; letter-spacing: .35px; font-size: .82rem; }
+    .detail-body { margin: 0; color: var(--muted); line-height: 1.56; font-size: .93rem; }
+
+    .control { margin-bottom: 11px; display: grid; gap: 6px; }
+    .control:last-child { margin-bottom: 0; }
+    label { color: var(--muted); font-size: .85rem; }
+
+    input[type="range"], select {
+      width: 100%;
+      accent-color: #7f8bff;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.2);
+      background: rgba(255,255,255,.07);
+      color: #f6f8ff;
+      padding: 8px;
+    }
+    .values { display: flex; justify-content: space-between; font-size: .76rem; color: var(--muted); }
+    .hint { margin-top: 8px; color: var(--muted); font-size: .76rem; }
+
+    @keyframes floatNode { 0%,100% { transform: translateY(0px);} 50%{ transform: translateY(-10px);} }
+    @keyframes bob { 0%,100%{ transform: translateY(0) rotate(0deg);} 50%{ transform: translateY(-5px) rotate(5deg);} }
+    @keyframes pulseBg { 0%,100%{ opacity:.9;} 50%{ opacity:.56;} }
+    @keyframes orbSpin { from{ rotate:0deg; } to{ rotate:360deg; } }
+
+    @media (max-width: 1020px) {
+      .layout { grid-template-columns: 1fr; }
+      .graph-wrap { min-height: 430px; }
+    }
+    @media (max-width: 640px) {
+      .shell { padding: 12px; }
+      .hero, .graph-wrap, .panel, .controls { border-radius: 16px; }
+      .node { width: 122px; min-height: 56px; font-size: .8rem; }
+      .hero .glyphs { opacity: .75; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cosmos" aria-hidden="true"></div>
+  <div class="orbs" aria-hidden="true"></div>
+  <div class="stripes" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <main class="shell" aria-label="Learn Proto v2">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="glyphs" aria-hidden="true"><span>🛰️</span><span>🧠</span><span>⚡</span><span>🧬</span></div>
+      <h1 id="hero-title">Learn Proto · Neon Relay Graph</h1>
+      <p>
+        Bold mode enabled: floating knowledge nodes, living route traffic, layered 3D depth, and responsive parallax.
+        Tap any node to update context; tune motion, density, mood, depth, and glow live.
+      </p>
+    </section>
+
+    <section class="layout" aria-label="Interactive workspace">
+      <article class="graph-wrap" id="graphWrap" role="region" aria-label="Knowledge graph">
+        <div class="deco-layer" aria-hidden="true"></div>
+        <div class="graph-grid" aria-hidden="true"></div>
+        <svg class="links" id="linksSvg" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="nodes" id="nodesLayer"></div>
+      </article>
+
+      <aside class="side" aria-label="Details and controls">
+        <section class="panel" aria-live="polite">
+          <h2>Node Detail</h2>
+          <h3 class="detail-title" id="detailTitle">Foundations</h3>
+          <p class="detail-meta" id="detailType">Core Layer</p>
+          <p class="detail-body" id="detailBody">Build the base model first. All advanced paths stabilize once this node is internalized.</p>
+        </section>
+
+        <section class="controls" aria-label="Style knobs">
+          <h3>Style Knobs</h3>
+
+          <div class="control">
+            <label for="speed">Motion Speed</label>
+            <input id="speed" type="range" min="0.6" max="2.2" step="0.1" value="1.2" />
+            <div class="values"><span>Drift</span><span id="speedVal">1.2x</span><span>Overdrive</span></div>
+          </div>
+
+          <div class="control">
+            <label for="density">Graph Density</label>
+            <input id="density" type="range" min="6" max="12" step="1" value="10" />
+            <div class="values"><span>Sparse</span><span id="densityVal">10 nodes</span><span>Packed</span></div>
+          </div>
+
+          <div class="control">
+            <label for="mood">Color Mood</label>
+            <select id="mood">
+              <option value="0">Neon Ocean</option>
+              <option value="45">Solar Punk</option>
+              <option value="95">Cyber Lime</option>
+              <option value="165">Ultra Violet</option>
+              <option value="-40">Retro Heat</option>
+            </select>
+          </div>
+
+          <div class="control">
+            <label for="depth">3D Depth</label>
+            <input id="depth" type="range" min="0.7" max="1.8" step="0.1" value="1.1" />
+            <div class="values"><span>Flat-ish</span><span id="depthVal">1.1x</span><span>Warped</span></div>
+          </div>
+
+          <div class="control">
+            <label for="glow">Neon Intensity</label>
+            <input id="glow" type="range" min="0.5" max="1.8" step="0.1" value="1" />
+            <div class="values"><span>Soft</span><span id="glowVal">1.0x</span><span>Nuclear</span></div>
+          </div>
+
+          <p class="hint">Keyboard works: Tab + Enter/Space to focus node details.</p>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const allNodes = [
+      { id:'n1', icon:'🧱', title:'Foundations', type:'Core Layer', body:'Baseline principles that anchor every advanced concept.', x:8, y:15, z:0.2 },
+      { id:'n2', icon:'🧩', title:'Patterns', type:'Structure', body:'Reusable schemas for repeatable problem solving.', x:30, y:24, z:0.6 },
+      { id:'n3', icon:'📡', title:'Feedback', type:'Loop', body:'Signal loops that tune pace and direction continuously.', x:53, y:13, z:0.9 },
+      { id:'n4', icon:'🛠️', title:'Practice', type:'Execution', body:'Drills that convert abstract ideas into usable skills.', x:76, y:30, z:0.4 },
+      { id:'n5', icon:'🧠', title:'Memory', type:'Retention', body:'Encoding and retrieval architecture for long-term recall.', x:46, y:46, z:1.0 },
+      { id:'n6', icon:'🌉', title:'Transfer', type:'Application', body:'Bridge understanding across real-world contexts.', x:22, y:57, z:0.5 },
+      { id:'n7', icon:'🏁', title:'Mastery', type:'Outcome', body:'Compounded fluency driven by iteration and refinement.', x:74, y:62, z:1.2 },
+      { id:'n8', icon:'🔥', title:'Motivation', type:'Behavior', body:'Energy systems that sustain focused learning effort.', x:5, y:41, z:0.3 },
+      { id:'n9', icon:'🌍', title:'Context', type:'Environment', body:'Conditions shaping comprehension and transfer quality.', x:28, y:77, z:0.8 },
+      { id:'n10', icon:'📏', title:'Assessment', type:'Validation', body:'Checkpoints that expose confidence and hidden gaps.', x:57, y:81, z:0.7 },
+      { id:'n11', icon:'🎯', title:'Goals', type:'Direction', body:'High-signal targets that align choices and effort.', x:82, y:16, z:1.1 },
+      { id:'n12', icon:'🤝', title:'Collab', type:'Social', body:'Peer exchange that amplifies retention and perspective.', x:86, y:78, z:0.6 }
+    ];
+
+    const links = [
+      ['n1','n2'], ['n2','n3'], ['n3','n4'], ['n2','n5'], ['n5','n6'], ['n5','n7'],
+      ['n8','n1'], ['n8','n6'], ['n9','n6'], ['n9','n10'], ['n10','n7'], ['n4','n7'],
+      ['n3','n11'], ['n11','n4'], ['n10','n12'], ['n7','n12'], ['n6','n12']
+    ];
+
+    const nodesLayer = document.getElementById('nodesLayer');
+    const svg = document.getElementById('linksSvg');
+    const wrap = document.getElementById('graphWrap');
+
+    const detailTitle = document.getElementById('detailTitle');
+    const detailType = document.getElementById('detailType');
+    const detailBody = document.getElementById('detailBody');
+
+    const speed = document.getElementById('speed');
+    const density = document.getElementById('density');
+    const mood = document.getElementById('mood');
+    const depth = document.getElementById('depth');
+    const glow = document.getElementById('glow');
+
+    const speedVal = document.getElementById('speedVal');
+    const densityVal = document.getElementById('densityVal');
+    const depthVal = document.getElementById('depthVal');
+    const glowVal = document.getElementById('glowVal');
+
+    let visibleNodes = 10;
+    let selectedId = 'n1';
+
+    function updateDetail(node) {
+      detailTitle.textContent = `${node.icon} ${node.title}`;
+      detailType.textContent = node.type;
+      detailBody.textContent = node.body;
+    }
+
+    function routePath(a, b, i) {
+      const x1 = a.x + 6.8, y1 = a.y + 4;
+      const x2 = b.x + 6.8, y2 = b.y + 4;
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const curve = 0.18 + ((i % 3) * 0.06);
+      const c1x = x1 + dx * 0.3;
+      const c1y = y1 - dy * curve;
+      const c2x = x1 + dx * 0.7;
+      const c2y = y2 + dy * curve;
+      return `M ${x1} ${y1} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${x2} ${y2}`;
+    }
+
+    function renderNodes() {
+      nodesLayer.innerHTML = '';
+      const subset = allNodes.slice(0, visibleNodes);
+
+      subset.forEach((node, idx) => {
+        const el = document.createElement('button');
+        el.className = 'node' + (node.id === selectedId ? ' active' : '');
+        el.type = 'button';
+        el.style.left = node.x + '%';
+        el.style.top = node.y + '%';
+        el.style.setProperty('--jitter', `${(idx % 7) * 0.2}s`);
+        el.style.transform = `translateZ(${node.z * 20}px)`;
+        el.dataset.id = node.id;
+        el.setAttribute('aria-label', `${node.title} node`);
+        el.innerHTML = `<span class="icon">${node.icon}</span>${node.title}<span class="sub">${node.type}</span>`;
+
+        const activate = () => {
+          selectedId = node.id;
+          updateDetail(node);
+          document.querySelectorAll('.node').forEach(n => n.classList.remove('active'));
+          el.classList.add('active');
+        };
+
+        el.addEventListener('click', activate);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activate();
+          }
+        });
+
+        nodesLayer.appendChild(el);
+      });
+
+      const activeNode = subset.find(n => n.id === selectedId) || subset[0];
+      if (activeNode) {
+        selectedId = activeNode.id;
+        updateDetail(activeNode);
+      }
+
+      drawRoutes(subset);
+    }
+
+    function drawRoutes(subset) {
+      const map = Object.fromEntries(subset.map(n => [n.id, n]));
+      const currentSpeed = parseFloat(speed.value);
+
+      let pathDefs = '';
+      let routeStrokes = '';
+      let routeDots = '';
+
+      links.filter(([a,b]) => map[a] && map[b]).forEach(([a,b], i) => {
+        const id = `route-${i}`;
+        const p = routePath(map[a], map[b], i);
+        pathDefs += `<path id="${id}" d="${p}" />`;
+        routeStrokes += `<use href="#${id}" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="6 6" opacity="${0.45 + (i % 4)*0.08}"></use>`;
+
+        const dur = (3.4 + (i % 4) * 0.6) / currentSpeed;
+        routeDots += `
+          <circle r="2.8" fill="rgba(111,255,227,.95)">
+            <animateMotion dur="${dur.toFixed(2)}s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#${id}" />
+            </animateMotion>
+          </circle>
+          <circle r="2" fill="rgba(255,88,182,.9)">
+            <animateMotion dur="${(dur * 1.45).toFixed(2)}s" begin="-${(i % 5) * 0.45}s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#${id}" />
+            </animateMotion>
+          </circle>`;
+      });
+
+      svg.innerHTML = `<defs>${pathDefs}</defs>${routeStrokes}${routeDots}`;
+    }
+
+    function setMotion() {
+      const v = parseFloat(speed.value);
+      speedVal.textContent = `${v.toFixed(1)}x`;
+      document.documentElement.style.setProperty('--motion', v.toFixed(2));
+      renderNodes(); // redraw route dot speed
+    }
+
+    function setDensity() {
+      visibleNodes = parseInt(density.value, 10);
+      densityVal.textContent = `${visibleNodes} nodes`;
+      renderNodes();
+    }
+
+    function setMood() {
+      document.documentElement.style.setProperty('--mood-hue', `${mood.value}deg`);
+    }
+
+    function setDepth() {
+      const v = parseFloat(depth.value);
+      depthVal.textContent = `${v.toFixed(1)}x`;
+      document.documentElement.style.setProperty('--depth', v.toFixed(2));
+    }
+
+    function setGlow() {
+      const v = parseFloat(glow.value);
+      glowVal.textContent = `${v.toFixed(1)}x`;
+      document.documentElement.style.setProperty('--glow', v.toFixed(2));
+    }
+
+    function parallaxFromPointer(e) {
+      const x = (e.clientX / window.innerWidth - 0.5) * 2;
+      const y = (e.clientY / window.innerHeight - 0.5) * 2;
+      document.documentElement.style.setProperty('--px', x.toFixed(3));
+      document.documentElement.style.setProperty('--py', y.toFixed(3));
+    }
+
+    function parallaxFromScroll() {
+      const progress = Math.min(window.scrollY / 600, 1.2);
+      document.documentElement.style.setProperty('--scrollTilt', progress.toFixed(3));
+    }
+
+    speed.addEventListener('input', setMotion);
+    density.addEventListener('input', setDensity);
+    mood.addEventListener('change', setMood);
+    depth.addEventListener('input', setDepth);
+    glow.addEventListener('input', setGlow);
+
+    window.addEventListener('pointermove', parallaxFromPointer, { passive: true });
+    window.addEventListener('scroll', parallaxFromScroll, { passive: true });
+
+    wrap.addEventListener('pointerleave', () => {
+      document.documentElement.style.setProperty('--px', '0');
+      document.documentElement.style.setProperty('--py', '0');
+    });
+
+    setMotion();
+    setDensity();
+    setMood();
+    setDepth();
+    setGlow();
+  </script>
 </body>
 </html>
